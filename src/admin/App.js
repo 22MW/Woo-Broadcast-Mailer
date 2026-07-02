@@ -1028,8 +1028,8 @@ export default function App() {
                 ))}
               </div>
               <div className="pbm-broadcast-list-save">
-                <TextControl label={__('Nombre para Broadcast List', 'wc-pbm')} value={newBroadcastListName} onChange={setNewBroadcastListName} placeholder={__('Opcional: si queda vacío se usa fecha/hora', 'wc-pbm')} />
-                <Button variant="secondary" onClick={saveCurrentPreviewAsBroadcastList}>{__('Guardar como Broadcast List', 'wc-pbm')}</Button>
+                <TextControl hideLabelFromVision label={__('Nombre para Broadcast List', 'wc-pbm')} value={newBroadcastListName} onChange={setNewBroadcastListName} placeholder={__('Nombre para Broadcast List (opcional: si queda vacío se usa fecha/hora)', 'wc-pbm')} />
+                <Button className="pbm-button-dark" variant="secondary" onClick={saveCurrentPreviewAsBroadcastList}>{__('Guardar como Broadcast List', 'wc-pbm')}</Button>
               </div>
             </div>
           )}
@@ -1052,7 +1052,7 @@ export default function App() {
                 <TextControl label={__('Ancho imagen %', 'wc-pbm')} type="number" min="10" max="100" value={imageBlock.width} onChange={(width) => setImageBlock((prev) => ({ ...prev, width }))} />
                 <TextControl label={__('Alineación', 'wc-pbm')} value={imageBlock.align} onChange={(align) => setImageBlock((prev) => ({ ...prev, align }))} />
                 <Button variant="secondary" onClick={chooseImageFromMediaLibrary}>{__('Elegir imagen', 'wc-pbm')}</Button>
-                <Button variant="primary" onClick={insertImageBlock}>{__('Insertar', 'wc-pbm')}</Button>
+                <Button className="pbm-button-dark" variant="primary" onClick={insertImageBlock}>{__('Insertar', 'wc-pbm')}</Button>
               </div>
             )}
             {activeQuickBlock === 'button' && (
@@ -1061,7 +1061,7 @@ export default function App() {
                 <TextControl label={__('URL botón', 'wc-pbm')} value={buttonBlock.url} onChange={(url) => setButtonBlock((prev) => ({ ...prev, url }))} />
                 <TextControl label={__('Color fondo', 'wc-pbm')} type="color" value={buttonBlock.background} onChange={(background) => setButtonBlock((prev) => ({ ...prev, background }))} />
                 <TextControl label={__('Color texto', 'wc-pbm')} type="color" value={buttonBlock.color} onChange={(color) => setButtonBlock((prev) => ({ ...prev, color }))} />
-                <Button variant="primary" onClick={insertButtonBlock}>{__('Insertar', 'wc-pbm')}</Button>
+                <Button className="pbm-button-dark" variant="primary" onClick={insertButtonBlock}>{__('Insertar', 'wc-pbm')}</Button>
               </div>
             )}
             {activeQuickBlock === 'highlight' && (
@@ -1069,7 +1069,7 @@ export default function App() {
                 <TextControl label={__('Fondo', 'wc-pbm')} type="color" value={highlightBlock.background} onChange={(background) => setHighlightBlock((prev) => ({ ...prev, background }))} />
                 <TextControl label={__('Borde', 'wc-pbm')} type="color" value={highlightBlock.border} onChange={(border) => setHighlightBlock((prev) => ({ ...prev, border }))} />
                 <TextControl label={__('Padding', 'wc-pbm')} type="number" min="0" max="80" value={highlightBlock.padding} onChange={(padding) => setHighlightBlock((prev) => ({ ...prev, padding }))} />
-                <Button variant="primary" onClick={insertHighlightBlock}>{__('Insertar', 'wc-pbm')}</Button>
+                <Button className="pbm-button-dark" variant="primary" onClick={insertHighlightBlock}>{__('Insertar', 'wc-pbm')}</Button>
               </div>
             )}
             {activeQuickBlock === 'separator' && (
@@ -1077,7 +1077,26 @@ export default function App() {
                 <TextControl label={__('Color', 'wc-pbm')} type="color" value={separatorBlock.color} onChange={(color) => setSeparatorBlock((prev) => ({ ...prev, color }))} />
                 <TextControl label={__('Altura', 'wc-pbm')} type="number" min="1" max="20" value={separatorBlock.height} onChange={(height) => setSeparatorBlock((prev) => ({ ...prev, height }))} />
                 <TextControl label={__('Margen', 'wc-pbm')} type="number" min="0" max="80" value={separatorBlock.margin} onChange={(margin) => setSeparatorBlock((prev) => ({ ...prev, margin }))} />
-                <Button variant="primary" onClick={insertSeparatorBlock}>{__('Insertar', 'wc-pbm')}</Button>
+                <Button className="pbm-button-dark" variant="primary" onClick={insertSeparatorBlock}>{__('Insertar', 'wc-pbm')}</Button>
+              </div>
+            )}
+          </div>
+          <div className="pbm-message-template-box">
+            <h3>{__('Plantillas', 'wc-pbm')}</h3>
+            <div className="pbm-broadcast-list-save">
+              <TextControl hideLabelFromVision label={__('Nombre de plantilla', 'wc-pbm')} value={newMessageTemplateName} onChange={setNewMessageTemplateName} placeholder={__('Nombre de plantilla', 'wc-pbm')} />
+              <Button className="pbm-button-dark" variant="secondary" onClick={saveCurrentMessageTemplate}>{__('Guardar asunto y body', 'wc-pbm')}</Button>
+            </div>
+            {messageTemplates.length > 0 && (
+              <div className="pbm-message-template-list">
+                {messageTemplates.map((template) => (
+                  <div className="pbm-message-template-item" key={template.id}>
+                    <strong>{template.name}</strong>
+                    {template.subject && <small>{template.subject}</small>}
+                    <Button variant="secondary" onClick={() => loadMessageTemplate(template)}>{__('Cargar', 'wc-pbm')}</Button>
+                    <Button variant="link" isDestructive onClick={() => deleteMessageTemplate(template)}>{__('Borrar', 'wc-pbm')}</Button>
+                  </div>
+                ))}
               </div>
             )}
           </div>
@@ -1121,29 +1140,11 @@ export default function App() {
               checked={plainBody}
               onChange={setPlainBody}
             />
-            <Button variant="primary" onClick={sendBroadcast} disabled={sending || listItems.length === 0 || isPreviewStale}>
+            <Button className="pbm-button-dark" variant="primary" onClick={sendBroadcast} disabled={sending || listItems.length === 0 || isPreviewStale}>
               {sending ? __('Programando envíos...', 'wc-pbm') : __('Enviar Emails', 'wc-pbm')}
             </Button>
           </div>
-          <div className="pbm-message-template-box">
-            <h3>{__('Plantillas', 'wc-pbm')}</h3>
-            <div className="pbm-broadcast-list-save">
-              <TextControl hideLabelFromVision label={__('Nombre de plantilla', 'wc-pbm')} value={newMessageTemplateName} onChange={setNewMessageTemplateName} placeholder={__('Nombre de plantilla', 'wc-pbm')} />
-              <Button variant="secondary" onClick={saveCurrentMessageTemplate}>{__('Guardar asunto y body', 'wc-pbm')}</Button>
-            </div>
-            {messageTemplates.length > 0 && (
-              <div className="pbm-message-template-list">
-                {messageTemplates.map((template) => (
-                  <div className="pbm-message-template-item" key={template.id}>
-                    <strong>{template.name}</strong>
-                    {template.subject && <small>{template.subject}</small>}
-                    <Button variant="secondary" onClick={() => loadMessageTemplate(template)}>{__('Cargar', 'wc-pbm')}</Button>
-                    <Button variant="link" isDestructive onClick={() => deleteMessageTemplate(template)}>{__('Borrar', 'wc-pbm')}</Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+
         </div>
         <ScheduledLogsPanel showToast={showToast} />
         <ToastViewport toasts={toasts} />

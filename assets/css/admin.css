@@ -372,10 +372,22 @@
 
 .pbm-admin .pbm-broadcast-list-save,
 .pbm-admin .pbm-broadcast-list-manager {
-  background: var(--pbm-bg-soft);
-  border-radius: 12px;
-  margin-top: 12px;
-  padding: 12px;
+  background: #ffffff;
+  border-radius: 32px;
+  margin: 12px 0;
+  padding: 5px 11px 8px;
+  width: fit-content;
+}
+
+.pbm-admin .pbm-broadcast-list-save {
+  align-items: flex-end;
+  display: flex;
+  gap: 10px;
+}
+
+.pbm-admin .pbm-broadcast-list-save .components-base-control {
+  max-width: 400px;
+  width: 100%;
 }
 
 .pbm-admin .pbm-broadcast-list-manager summary {
@@ -441,6 +453,12 @@
 .pbm-admin .pbm-react-send-actions {
   grid-column: 1 / -1;
   margin-top: 10px;
+  text-align: right;
+}
+
+.pbm-admin .pbm-react-send-actions .pbm-button-dark {
+  justify-content: center;
+  min-width: 222px;
 }
 
 .pbm-admin .pbm-react-send-actions .components-checkbox-control {
@@ -477,7 +495,7 @@
   white-space: nowrap;
 }
 .pbm-message-template-box {
-  background: var(--pbm-bg-soft);
+  background: #ffffff29;
   border-radius: 12px;
   margin: 12px 0px;
   padding: 12px;
