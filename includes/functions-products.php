@@ -46,6 +46,8 @@ function get_recipient_sources()
     $mailmint_lists = $mailmint_available ? get_mailmint_lists_for_selector() : array();
     $mailpoet_available = is_mailpoet_available();
     $mailpoet_lists = $mailpoet_available ? get_mailpoet_lists_for_selector() : array();
+    $acymailing_available = is_acymailing_available();
+    $acymailing_lists = $acymailing_available ? get_acymailing_lists_for_selector() : array();
     $broadcast_lists = get_broadcast_lists();
 
     $sources = array(
@@ -64,6 +66,10 @@ function get_recipient_sources()
         'mailpoet' => array(
             'label' => __('Lista MailPoet', 'wc-pbm'),
             'enabled' => $mailpoet_available && ! empty($mailpoet_lists),
+        ),
+        'acymailing' => array(
+            'label' => __('Lista AcyMailing', 'wc-pbm'),
+            'enabled' => $acymailing_available && ! empty($acymailing_lists),
         ),
         'broadcast_list' => array(
             'label' => __('Broadcast List', 'wc-pbm'),
@@ -246,6 +252,122 @@ function get_mailpoet_item_value($item, $key)
     }
 
     return '';
+}
+
+/**
+ * Obtiene instancia de clase de listas AcyMailing.
+ *
+ * @return object|null
+ */
+function get_acymailing_list_class()
+{
+    if (! class_exists('\\AcyMailing\\Classes\\ListClass')) {
+        $init_file = WP_PLUGIN_DIR . '/acymailing/back/Core/init.php';
+        if (file_exists($init_file)) {
+            include_once $init_file;
+        }
+    }
+
+    if (! class_exists('\\AcyMailing\\Classes\\ListClass')) {
+        return null;
+    }
+
+    try {
+        return new \AcyMailing\Classes\ListClass();
+    } catch (\Throwable $e) {
+        return null;
+    }
+}
+
+/**
+ * Comprueba si AcyMailing está disponible.
+ *
+ * @return bool
+ */
+function is_acymailing_available()
+{
+    return null !== get_acymailing_list_class();
+}
+
+/**
+ * Obtiene listas activas de AcyMailing para selector.
+ *
+ * @return array
+ */
+function get_acymailing_lists_for_selector()
+{
+    $list_class = get_acymailing_list_class();
+    if (! $list_class || ! method_exists($list_class, 'getListsWithIdNameCount')) {
+        return array();
+    }
+
+    try {
+        $lists_response = $list_class->getListsWithIdNameCount(array(
+            'ordering'     => 'name',
+            'search'       => '',
+            'listsPerPage' => 100,
+            'offset'       => 0,
+            'already'      => array(),
+        ));
+        $lists = is_array($lists_response['lists'] ?? null) ? $lists_response['lists'] : array();
+    } catch (\Throwable $e) {
+        return array();
+    }
+
+    $result = array();
+    foreach ((array) $lists as $list) {
+        $id = absint(get_acymailing_item_value($list, 'id'));
+        $name = sanitize_text_field((string) get_acymailing_item_value($list, 'name'));
+        $active = is_acymailing_item_active($list);
+        if ($id < 1 || '' === $name || ! $active) {
+            continue;
+        }
+
+        $result[] = array(
+            'id'   => $id,
+            'name' => $name,
+        );
+    }
+
+    return $result;
+}
+
+/**
+ * Extrae un valor de array/objeto AcyMailing.
+ *
+ * @param mixed  $item Datos.
+ * @param string $key  Clave.
+ * @return mixed
+ */
+function get_acymailing_item_value($item, $key)
+{
+    if (is_array($item) && isset($item[$key])) {
+        return $item[$key];
+    }
+
+    if (is_object($item) && isset($item->{$key})) {
+        return $item->{$key};
+    }
+
+    return '';
+}
+
+/**
+ * Determina si un registro AcyMailing está activo cuando expone estado.
+ *
+ * @param mixed $item Registro.
+ * @return bool
+ */
+function is_acymailing_item_active($item)
+{
+    foreach (array('active', 'enabled', 'published', 'status') as $key) {
+        $value = get_acymailing_item_value($item, $key);
+        if ('' !== $value && null !== $value) {
+            return 1 === absint($value);
+        }
+    }
+
+    return true;
 }
 
 /**
@@ -731,6 +853,10 @@ function get_recipients_by_source($source, $args = array())
         return get_recipients_from_mailpoet_list(absint($args['mailpoet_list_id'] ?? 0));
     }
 
+    if ('acymailing' === $source) {
+        return get_recipients_from_acymailing_list(absint($args['acymailing_list_id'] ?? 0));
+    }
+
     if ('broadcast_list' === $source) {
         return get_recipients_from_broadcast_list(sanitize_text_field($args['broadcast_list_id'] ?? ''));
     }
@@ -998,6 +1124,121 @@ function get_mailpoet_subscribers_count($list_id)
             'listId' => $list_id,
             'status' => 'subscribed',
         )));
+    } catch (\Throwable $e) {
+        return 0;
+    }
+}
+
+/**
+ * Obtiene destinatarios suscritos desde una lista de AcyMailing.
+ *
+ * @param int $list_id ID de lista.
+ * @return array
+ */
+function get_recipients_from_acymailing_list($list_id)
+{
+    $list_class = get_acymailing_list_class();
+    if (! $list_class || ! $list_id || ! method_exists($list_class, 'getSubscribersForList')) {
+        return array();
+    }
+
+    $recipients = array();
+    $limit = 500;
+    $offset = 0;
+
+    do {
+        $subscribers = get_acymailing_subscribers_page($list_class, $list_id, $offset, $limit);
+
+        foreach ((array) $subscribers as $subscriber) {
+            $email = sanitize_email((string) get_acymailing_item_value($subscriber, 'email'));
+            if (! is_email($email) || ! is_acymailing_subscriber_deliverable($subscriber)) {
+                continue;
+            }
+
+            $name = sanitize_text_field((string) get_acymailing_item_value($subscriber, 'name'));
+            if ('' === $name) {
+                $first_name = sanitize_text_field((string) get_acymailing_item_value($subscriber, 'firstname'));
+                $last_name = sanitize_text_field((string) get_acymailing_item_value($subscriber, 'lastname'));
+                $name = trim($first_name . ' ' . $last_name);
+            }
+
+            if (! isset($recipients[$email])) {
+                $recipients[$email] = array(
+                    'email' => $email,
+                    'name'  => $name,
+                );
+            }
+        }
+
+        $count = is_array($subscribers) ? count($subscribers) : 0;
+        $offset += $limit;
+    } while ($count === $limit);
+
+    return $recipients;
+}
+
+/**
+ * Obtiene una página de suscriptores AcyMailing usando su API.
+ *
+ * @param object $list_class Clase de listas.
+ * @param int    $list_id    ID de lista.
+ * @param int    $offset     Offset.
+ * @param int    $limit      Límite.
+ * @return array
+ */
+function get_acymailing_subscribers_page($list_class, $list_id, $offset, $limit)
+{
+    try {
+        $subscribers = $list_class->getSubscribersForList(array(
+            'listIds' => array(absint($list_id)),
+            'status'  => 1,
+            'offset'  => absint($offset),
+            'limit'   => absint($limit),
+        ));
+        return is_array($subscribers) ? $subscribers : array();
+    } catch (\Throwable $e) {
+        return array();
+    }
+}
+
+/**
+ * Comprueba estado activo/confirmado del suscriptor AcyMailing cuando está disponible.
+ *
+ * @param mixed $subscriber Suscriptor.
+ * @return bool
+ */
+function is_acymailing_subscriber_deliverable($subscriber)
+{
+    foreach (array('active', 'enabled') as $key) {
+        $value = get_acymailing_item_value($subscriber, $key);
+        if ('' !== $value && null !== $value && 1 !== absint($value)) {
+            return false;
+        }
+    }
+
+    $confirmed = get_acymailing_item_value($subscriber, 'confirmed');
+    if ('' !== $confirmed && null !== $confirmed && 1 !== absint($confirmed)) {
+        return false;
+    }
+
+    return true;
+}
+
+/**
+ * Obtiene conteo de suscriptores de AcyMailing.
+ *
+ * @param int $list_id ID de lista.
+ * @return int
+ */
+function get_acymailing_subscribers_count($list_id)
+{
+    $list_class = get_acymailing_list_class();
+    if (! $list_class || ! $list_id || ! method_exists($list_class, 'getSubscribersCount')) {
+        return 0;
+    }
+
+    try {
+        return absint($list_class->getSubscribersCount(array($list_id)));
     } catch (\Throwable $e) {
         return 0;
     }

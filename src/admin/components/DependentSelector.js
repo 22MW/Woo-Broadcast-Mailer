@@ -3,20 +3,19 @@ import { __ } from '@wordpress/i18n';
 
 const SOURCE_CONFIG = {
   product: {
-    title: __('Producto Woo', 'wc-pbm'),
-    description: __('Selecciona uno o varios productos para la audiencia.', 'wc-pbm'),
+    title: __('Productos Woo', 'wc-pbm'),
   },
   role: {
-    title: __('Rol WP', 'wc-pbm'),
-    description: __('Selecciona uno o varios roles de WordPress.', 'wc-pbm'),
+    title: __('Roles WP', 'wc-pbm'),
   },
   mailmint: {
-    title: __('Lista Mail Mint', 'wc-pbm'),
-    description: __('Selecciona una o varias listas de Mail Mint.', 'wc-pbm'),
+    title: __('Listas Mail Mint', 'wc-pbm'),
   },
   mailpoet: {
-    title: __('Lista MailPoet', 'wc-pbm'),
-    description: __('Selecciona una o varias listas de MailPoet con estado subscribed.', 'wc-pbm'),
+    title: __('Listas MailPoet', 'wc-pbm'),
+  },
+  acymailing: {
+    title: __('Listas AcyMailing', 'wc-pbm'),
   },
 };
 
@@ -39,13 +38,13 @@ export default function DependentSelector({
   selectedValues,
   onToggleSelection,
   countByKey,
+  children,
 }) {
   const config = SOURCE_CONFIG[source] || SOURCE_CONFIG.product;
 
   return (
     <div className="pbm-react-selector">
-      <h3>{__('Selector', 'wc-pbm')}</h3>
-      <p className="pbm-selector-title">{config.title}</p>
+      <h3>{config.title}</h3>
 
       <div className="pbm-top-items">
         {topItems.map((item) => {
@@ -96,7 +95,7 @@ export default function DependentSelector({
         </div>
       )}
 
-      <p className="description">{config.description}</p>
+      {children}
     </div>
   );
 }

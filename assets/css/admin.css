@@ -193,6 +193,17 @@
 .pbm-admin .components-button.is-destructive:hover {
   background: var(--pbm-btn-danger-hover);
 }
+.pbm-admin .pbm-button-dark.components-button:not(.is-link) {
+  background: var(--pbm-btn-dark);
+  color: #fff;
+}
+
+.pbm-admin .pbm-button-dark.components-button:not(.is-link):hover,
+.pbm-admin .pbm-button-dark.components-button:not(.is-link):focus {
+  background: var(--pbm-btn-primary);
+  color: #fff;
+}
+
 .pbm-admin #pbm-preview-btn:hover,
 .pbm-admin .pbm-bulk-delete:hover,
 .pbm-admin .pbm-view-logs:hover,
@@ -953,7 +964,7 @@
 .pbm-admin .pbm-react-audience-grid .pbm-react-selector,
 .pbm-admin .pbm-react-audience-grid .pbm-react-audience-builder,
 .pbm-admin .pbm-react-audience-grid .pbm-react-manual-emails {
-  background: var(--pbm-bg-soft);
+  background: var(--vfwoo-white);
   border-radius: 12px;
   padding: 12px;
 }

@@ -19,7 +19,7 @@ export default function ManualEmailsInput({ onAddManualEmails }) {
         onChange={setValue}
         rows={4}
       />
-      <Button variant="secondary" onClick={handleAdd} disabled={!value.trim()}>
+      <Button className="pbm-button-dark" variant="secondary" onClick={handleAdd} disabled={!value.trim()}>
         {__('Añadir emails manuales', 'wc-pbm')}
       </Button>
     </div>

@@ -108,6 +108,7 @@ function resolve_global_recipients($audience_items, $manual_emails)
             'role'             => '',
             'mailmint_list_id' => 0,
             'mailpoet_list_id' => 0,
+            'acymailing_list_id' => 0,
             'broadcast_list_id' => '',
         );
 
@@ -129,6 +130,11 @@ function resolve_global_recipients($audience_items, $manual_emails)
         } elseif ('mailpoet' === $source) {
             $args['mailpoet_list_id'] = absint($selector_value);
             if (! $args['mailpoet_list_id']) {
+                continue;
+            }
+        } elseif ('acymailing' === $source) {
+            $args['acymailing_list_id'] = absint($selector_value);
+            if (! $args['acymailing_list_id']) {
                 continue;
             }
         } elseif ('broadcast_list' === $source) {
@@ -198,6 +204,7 @@ function build_global_audience_meta($audience_items, $manual_emails)
         'role'    => 0,
         'mailmint' => 0,
         'mailpoet' => 0,
+        'acymailing' => 0,
         'broadcast_list' => 0,
         'manual'  => 0,
     );
@@ -240,6 +247,7 @@ function ajax_preview_recipients()
         $role = sanitize_text_field($_POST['role'] ?? '');
         $mailmint_list_id = absint($_POST['mailmint_list_id'] ?? 0);
         $mailpoet_list_id = absint($_POST['mailpoet_list_id'] ?? 0);
+        $acymailing_list_id = absint($_POST['acymailing_list_id'] ?? 0);
         $excluded_emails = get_json_array_from_post('excluded_emails');
 
         if (! isset($available_sources[$source])) {
@@ -270,6 +278,10 @@ function ajax_preview_recipients()
             if ('mailpoet' === $source && ! $mailpoet_list_id) {
                 wp_send_json_error(array('message' => __('Lista de MailPoet inválida', 'wc-pbm')));
             }
+
+            if ('acymailing' === $source && ! $acymailing_list_id) {
+                wp_send_json_error(array('message' => __('Lista de AcyMailing inválida', 'wc-pbm')));
+            }
         }
 
         if ($is_global_audience) {
@@ -280,6 +292,7 @@ function ajax_preview_recipients()
                 'role'             => $role,
                 'mailmint_list_id' => $mailmint_list_id,
                 'mailpoet_list_id' => $mailpoet_list_id,
+                'acymailing_list_id' => $acymailing_list_id,
             ));
         }
 
@@ -329,6 +342,7 @@ function ajax_count_recipients()
     $role = sanitize_text_field($_POST['role'] ?? '');
     $mailmint_list_id = absint($_POST['mailmint_list_id'] ?? 0);
     $mailpoet_list_id = absint($_POST['mailpoet_list_id'] ?? 0);
+    $acymailing_list_id = absint($_POST['acymailing_list_id'] ?? 0);
     $broadcast_list_id = sanitize_text_field($_POST['broadcast_list_id'] ?? '');
 
     if (! isset($available_sources[$source])) {
@@ -355,6 +369,10 @@ function ajax_count_recipients()
         wp_send_json_success(array('total' => 0));
     }
 
+    if ('acymailing' === $source && ! $acymailing_list_id) {
+        wp_send_json_success(array('total' => 0));
+    }
+
     if ('broadcast_list' === $source && ! $broadcast_list_id) {
         wp_send_json_success(array('total' => 0));
     }
@@ -365,11 +383,18 @@ function ajax_count_recipients()
         ));
     }
 
+    if ('acymailing' === $source) {
+        wp_send_json_success(array(
+            'total' => get_acymailing_subscribers_count($acymailing_list_id),
+        ));
+    }
+
     $recipients = get_recipients_by_source($source, array(
         'product_id'       => $product_id,
         'role'             => $role,
         'mailmint_list_id' => $mailmint_list_id,
         'mailpoet_list_id' => $mailpoet_list_id,
+        'acymailing_list_id' => $acymailing_list_id,
         'broadcast_list_id' => $broadcast_list_id,
     ));
 
@@ -408,6 +433,7 @@ function ajax_resolve_audience_item()
         'role'             => '',
         'mailmint_list_id' => 0,
         'mailpoet_list_id' => 0,
+        'acymailing_list_id' => 0,
         'broadcast_list_id' => '',
     );
 
@@ -429,6 +455,11 @@ function ajax_resolve_audience_item()
     } elseif ('mailpoet' === $source) {
         $args['mailpoet_list_id'] = absint($selector_value);
         if (! $args['mailpoet_list_id']) {
+            wp_send_json_success(array('total' => 0, 'emails' => array()));
+        }
+    } elseif ('acymailing' === $source) {
+        $args['acymailing_list_id'] = absint($selector_value);
+        if (! $args['acymailing_list_id']) {
             wp_send_json_success(array('total' => 0, 'emails' => array()));
         }
     } elseif ('broadcast_list' === $source) {
@@ -482,6 +513,8 @@ function ajax_search_selectors()
         $items = search_mailmint_selectors($query);
     } elseif ('mailpoet' === $source) {
         $items = search_mailpoet_selectors($query);
+    } elseif ('acymailing' === $source) {
+        $items = search_acymailing_selectors($query);
     } elseif ('broadcast_list' === $source) {
         $items = search_broadcast_list_selectors($query);
     }
@@ -830,6 +863,31 @@ function search_mailpoet_selectors($query)
 }
 
 /**
+ * Busca listas AcyMailing para selector.
+ *
+ * @param string $query Texto de búsqueda.
+ * @return array
+ */
+function search_acymailing_selectors($query)
+{
+    $lists = get_acymailing_lists_for_selector();
+    $items = array();
+
+    foreach ($lists as $list) {
+        $label = (string) $list['name'] . ' (#' . (int) $list['id'] . ')';
+        if ('' !== $query && false === strpos(strtolower($label), strtolower($query))) {
+            continue;
+        }
+        $items[] = array(
+            'value' => (string) absint($list['id']),
+            'label' => $label,
+        );
+    }
+
+    return array_slice($items, 0, '' === $query ? 10 : 8);
+}
+
+/**
  * AJAX: Enviar broadcast (programa las acciones)
  *
  * @return void
@@ -848,6 +906,7 @@ function ajax_send_broadcast()
     $role = sanitize_text_field($_POST['role'] ?? '');
     $mailmint_list_id = absint($_POST['mailmint_list_id'] ?? 0);
     $mailpoet_list_id = absint($_POST['mailpoet_list_id'] ?? 0);
+    $acymailing_list_id = absint($_POST['acymailing_list_id'] ?? 0);
     $subject    = sanitize_text_field($_POST['subject'] ?? '');
     $message    = wp_kses_post($_POST['message'] ?? '');
     $batch_size = absint($_POST['batch_size'] ?? 30);
@@ -899,6 +958,10 @@ function ajax_send_broadcast()
         if ('mailpoet' === $source && ! $mailpoet_list_id) {
             wp_send_json_error(array('message' => __('Lista de MailPoet inválida', 'wc-pbm')));
         }
+
+        if ('acymailing' === $source && ! $acymailing_list_id) {
+            wp_send_json_error(array('message' => __('Lista de AcyMailing inválida', 'wc-pbm')));
+        }
     }
 
     if ($is_global_audience) {
@@ -911,8 +974,9 @@ function ajax_send_broadcast()
             'role'             => $role,
             'mailmint_list_id' => $mailmint_list_id,
             'mailpoet_list_id' => $mailpoet_list_id,
+            'acymailing_list_id' => $acymailing_list_id,
         ));
-        $audience_label = get_source_audience_label($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id);
+        $audience_label = get_source_audience_label($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id, $acymailing_list_id);
         $global_meta = array();
     }
 
@@ -929,7 +993,7 @@ function ajax_send_broadcast()
     $snapshot_items = $is_global_audience ? $audience_items : array(
         array(
             'source'        => $source,
-            'selectorValue' => get_single_audience_selector_value($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id),
+            'selectorValue' => get_single_audience_selector_value($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id, $acymailing_list_id),
         ),
     );
     $audience_snapshot = build_delivery_audience_snapshot($snapshot_items, $manual_emails, $excluded_emails, $recipients, $audience_mode);
@@ -1055,9 +1119,10 @@ function ajax_send_broadcast()
  * @param string $role Rol.
  * @param int    $mailmint_list_id ID lista Mail Mint.
  * @param int    $mailpoet_list_id ID lista MailPoet.
+ * @param int    $acymailing_list_id ID lista AcyMailing.
  * @return string
  */
-function get_single_audience_selector_value($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id = 0)
+function get_single_audience_selector_value($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id = 0, $acymailing_list_id = 0)
 {
     if ('product' === $source) {
         return (string) absint($product_id);
@@ -1075,6 +1140,10 @@ function get_single_audience_selector_value($source, $product_id, $role, $mailmi
         return (string) absint($mailpoet_list_id);
     }
 
+    if ('acymailing' === $source) {
+        return (string) absint($acymailing_list_id);
+    }
+
     return '';
 }
 
@@ -1086,9 +1155,10 @@ function get_single_audience_selector_value($source, $product_id, $role, $mailmi
  * @param string $role Rol WP.
  * @param int    $mailmint_list_id ID de lista Mail Mint.
  * @param int    $mailpoet_list_id ID de lista MailPoet.
+ * @param int    $acymailing_list_id ID de lista AcyMailing.
  * @return string
  */
-function get_source_audience_label($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id = 0)
+function get_source_audience_label($source, $product_id, $role, $mailmint_list_id, $mailpoet_list_id = 0, $acymailing_list_id = 0)
 {
     if ('product' === $source && $product_id > 0) {
         return sprintf(__('Producto #%d', 'wc-pbm'), $product_id);
@@ -1104,6 +1174,10 @@ function get_source_audience_label($source, $product_id, $role, $mailmint_list_i
 
     if ('mailpoet' === $source && $mailpoet_list_id > 0) {
         return sprintf(__('Lista MailPoet #%d', 'wc-pbm'), $mailpoet_list_id);
+    }
+
+    if ('acymailing' === $source && $acymailing_list_id > 0) {
+        return sprintf(__('Lista AcyMailing #%d', 'wc-pbm'), $acymailing_list_id);
     }
 
     return __('Audiencia no definida', 'wc-pbm');

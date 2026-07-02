@@ -348,6 +348,9 @@ function get_delivery_audience_label($email, $delivery_meta)
         if (! empty($sources['mailpoet'])) {
             $parts[] = sprintf(__('MailPoet: %d', 'wc-pbm'), (int) $sources['mailpoet']);
         }
+        if (! empty($sources['acymailing'])) {
+            $parts[] = sprintf(__('AcyMailing: %d', 'wc-pbm'), (int) $sources['acymailing']);
+        }
         if (! empty($sources['manual'])) {
             $parts[] = sprintf(__('Manuales: %d', 'wc-pbm'), (int) $sources['manual']);
         }
@@ -486,6 +489,15 @@ function get_delivery_audience_selector_label($source, $selector_value)
         return sprintf(__('Lista MailPoet #%d', 'wc-pbm'), absint($selector_value));
     }
 
+    if ('acymailing' === $source) {
+        foreach (get_acymailing_lists_for_selector() as $list) {
+            if ((string) ($list['id'] ?? '') === (string) $selector_value) {
+                return (string) $list['name'] . ' (#' . absint($list['id']) . ')';
+            }
+        }
+        return sprintf(__('Lista AcyMailing #%d', 'wc-pbm'), absint($selector_value));
+    }
+
     if ('broadcast_list' === $source) {
         $lists = get_broadcast_lists();
         if (! empty($lists[$selector_value]['name'])) {
@@ -510,11 +522,16 @@ function get_delivery_audience_item_count($source, $selector_value)
         'role'              => 'role' === $source ? $selector_value : '',
         'mailmint_list_id'  => 'mailmint' === $source ? absint($selector_value) : 0,
         'mailpoet_list_id'  => 'mailpoet' === $source ? absint($selector_value) : 0,
+        'acymailing_list_id' => 'acymailing' === $source ? absint($selector_value) : 0,
         'broadcast_list_id' => 'broadcast_list' === $source ? $selector_value : '',
     );
 
     if ('mailpoet' === $source) {
         return get_mailpoet_subscribers_count(absint($selector_value));
+    }
+
+    if ('acymailing' === $source) {
+        return get_acymailing_subscribers_count(absint($selector_value));
     }
 
     $recipients = get_recipients_by_source($source, $args);

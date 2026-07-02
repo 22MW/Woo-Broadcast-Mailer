@@ -2,7 +2,7 @@ import { Button } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
-export default function GlobalAudienceList({ items, onRemove, onClear, summary }) {
+export default function GlobalAudienceList({ items, onRemove, onClear, summary, children }) {
   const [expandedKeys, setExpandedKeys] = useState([]);
 
   const toggleExpand = (key) => {
@@ -59,6 +59,8 @@ export default function GlobalAudienceList({ items, onRemove, onClear, summary }
           ))}
         </ul>
       )}
+
+      {children}
     </div>
   );
 }

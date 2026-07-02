@@ -150,6 +150,7 @@ async function fetchRecipientCount(source, selectorValue, nonce) {
   params.append('role', source === 'role' ? selectorValue : '');
   params.append('mailmint_list_id', source === 'mailmint' ? selectorValue : '');
   params.append('mailpoet_list_id', source === 'mailpoet' ? selectorValue : '');
+  params.append('acymailing_list_id', source === 'acymailing' ? selectorValue : '');
   params.append('broadcast_list_id', source === 'broadcast_list' ? selectorValue : '');
   params.append('nonce', nonce || '');
 
@@ -241,10 +242,10 @@ export default function App() {
   }, []);
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [topItemsBySource, setTopItemsBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], broadcast_list: [] });
+  const [topItemsBySource, setTopItemsBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], broadcast_list: [] });
   const [searchResults, setSearchResults] = useState([]);
-  const [selectedBySource, setSelectedBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], broadcast_list: [] });
-  const [labelsBySource, setLabelsBySource] = useState({ product: {}, role: {}, mailmint: {}, mailpoet: {}, broadcast_list: {} });
+  const [selectedBySource, setSelectedBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], broadcast_list: [] });
+  const [labelsBySource, setLabelsBySource] = useState({ product: {}, role: {}, mailmint: {}, mailpoet: {}, acymailing: {}, broadcast_list: {} });
 
   const rawSourceOptions = useMemo(() => mapOptionsFromSelect('pbm_recipient_source'), []);
   const sourceOptions = useMemo(() => rawSourceOptions.filter((item) => {
@@ -655,6 +656,7 @@ export default function App() {
     params.append('role', '');
     params.append('mailmint_list_id', '');
     params.append('mailpoet_list_id', '');
+    params.append('acymailing_list_id', '');
     params.append('audience_items', JSON.stringify(globalAudience.map((item) => ({ source: item.source, selectorValue: item.selectorValue }))));
     params.append('manual_emails', JSON.stringify(manualEmails));
     params.append('excluded_emails', JSON.stringify(excludedPreviewEmails));
@@ -942,6 +944,7 @@ export default function App() {
     params.append('role', '');
     params.append('mailmint_list_id', '');
     params.append('mailpoet_list_id', '');
+    params.append('acymailing_list_id', '');
     params.append('audience_items', JSON.stringify(globalAudience.map((item) => ({ source: item.source, selectorValue: item.selectorValue }))));
     params.append('manual_emails', JSON.stringify(manualEmails));
     params.append('excluded_emails', JSON.stringify(excludedPreviewEmails));
@@ -982,31 +985,33 @@ export default function App() {
               selectedValues={selectedValues}
               onToggleSelection={toggleSelection}
               countByKey={countByKey}
-            />
-            <AudienceBuilder
-              canAdd={selectedValues.length > 0}
-              selectedLabel={selectedLabel}
-              onAdd={addToGlobalAudience}
-            />
+            >
+              <AudienceBuilder
+                canAdd={selectedValues.length > 0}
+                selectedLabel={selectedLabel}
+                onAdd={addToGlobalAudience}
+              />
+            </DependentSelector>
+            <ManualEmailsInput onAddManualEmails={addManualEmails} />
           </div>
           <div className="pbm-react-audience-manual">
-            <ManualEmailsInput onAddManualEmails={addManualEmails} />
             <GlobalAudienceList
               items={listItems}
               onRemove={removeFromGlobalAudience}
               onClear={clearGlobalAudience}
               summary={summary}
-            />
-            <div className="pbm-react-preview-panel">
-              <Button variant="secondary" onClick={previewAudience} disabled={previewLoading || listItems.length === 0}>
-                {previewLoading ? __('Cargando…', 'wc-pbm') : __('Vista Previa de Destinatarios', 'wc-pbm')}
-              </Button>
-              {isPreviewStale && (
-                <div className="pbm-react-notice pbm-react-notice-warning">
-                  {__('La audiencia o configuración cambió. Actualiza la vista previa antes de enviar.', 'wc-pbm')}
-                </div>
-              )}
-            </div>
+            >
+              <div className="pbm-react-preview-panel">
+                <Button className="pbm-button-dark" variant="secondary" onClick={previewAudience} disabled={previewLoading || listItems.length === 0}>
+                  {previewLoading ? __('Cargando…', 'wc-pbm') : __('Añadir Destinatarios', 'wc-pbm')}
+                </Button>
+                {isPreviewStale && (
+                  <div className="pbm-react-notice pbm-react-notice-warning">
+                    {__('La audiencia o configuración cambió. Actualiza la vista previa antes de enviar.', 'wc-pbm')}
+                  </div>
+                )}
+              </div>
+            </GlobalAudienceList>
           </div>
         </div>
         <div className="pbm-react-send-config">
