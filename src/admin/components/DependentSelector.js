@@ -17,6 +17,12 @@ const SOURCE_CONFIG = {
   acymailing: {
     title: __('Listas AcyMailing', 'wc-pbm'),
   },
+  fluentcrm_list: {
+    title: __('Listas FluentCRM', 'wc-pbm'),
+  },
+  fluentcrm_tag: {
+    title: __('Tags FluentCRM', 'wc-pbm'),
+  },
 };
 
 function renderItemLabel(item, countByKey, source) {

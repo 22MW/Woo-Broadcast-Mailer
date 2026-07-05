@@ -151,6 +151,8 @@ async function fetchRecipientCount(source, selectorValue, nonce) {
   params.append('mailmint_list_id', source === 'mailmint' ? selectorValue : '');
   params.append('mailpoet_list_id', source === 'mailpoet' ? selectorValue : '');
   params.append('acymailing_list_id', source === 'acymailing' ? selectorValue : '');
+  params.append('fluentcrm_list_id', source === 'fluentcrm_list' ? selectorValue : '');
+  params.append('fluentcrm_tag_id', source === 'fluentcrm_tag' ? selectorValue : '');
   params.append('broadcast_list_id', source === 'broadcast_list' ? selectorValue : '');
   params.append('nonce', nonce || '');
 
@@ -242,10 +244,10 @@ export default function App() {
   }, []);
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [topItemsBySource, setTopItemsBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], broadcast_list: [] });
+  const [topItemsBySource, setTopItemsBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], fluentcrm_list: [], fluentcrm_tag: [], broadcast_list: [] });
   const [searchResults, setSearchResults] = useState([]);
-  const [selectedBySource, setSelectedBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], broadcast_list: [] });
-  const [labelsBySource, setLabelsBySource] = useState({ product: {}, role: {}, mailmint: {}, mailpoet: {}, acymailing: {}, broadcast_list: {} });
+  const [selectedBySource, setSelectedBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], fluentcrm_list: [], fluentcrm_tag: [], broadcast_list: [] });
+  const [labelsBySource, setLabelsBySource] = useState({ product: {}, role: {}, mailmint: {}, mailpoet: {}, acymailing: {}, fluentcrm_list: {}, fluentcrm_tag: {}, broadcast_list: {} });
 
   const rawSourceOptions = useMemo(() => mapOptionsFromSelect('pbm_recipient_source'), []);
   const sourceOptions = useMemo(() => rawSourceOptions.filter((item) => {
@@ -657,6 +659,8 @@ export default function App() {
     params.append('mailmint_list_id', '');
     params.append('mailpoet_list_id', '');
     params.append('acymailing_list_id', '');
+    params.append('fluentcrm_list_id', '');
+    params.append('fluentcrm_tag_id', '');
     params.append('audience_items', JSON.stringify(globalAudience.map((item) => ({ source: item.source, selectorValue: item.selectorValue }))));
     params.append('manual_emails', JSON.stringify(manualEmails));
     params.append('excluded_emails', JSON.stringify(excludedPreviewEmails));
@@ -945,6 +949,8 @@ export default function App() {
     params.append('mailmint_list_id', '');
     params.append('mailpoet_list_id', '');
     params.append('acymailing_list_id', '');
+    params.append('fluentcrm_list_id', '');
+    params.append('fluentcrm_tag_id', '');
     params.append('audience_items', JSON.stringify(globalAudience.map((item) => ({ source: item.source, selectorValue: item.selectorValue }))));
     params.append('manual_emails', JSON.stringify(manualEmails));
     params.append('excluded_emails', JSON.stringify(excludedPreviewEmails));

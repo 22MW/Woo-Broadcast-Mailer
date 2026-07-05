@@ -48,6 +48,9 @@ function get_recipient_sources()
     $mailpoet_lists = $mailpoet_available ? get_mailpoet_lists_for_selector() : array();
     $acymailing_available = is_acymailing_available();
     $acymailing_lists = $acymailing_available ? get_acymailing_lists_for_selector() : array();
+    $fluentcrm_available = is_fluentcrm_available();
+    $fluentcrm_lists = $fluentcrm_available ? get_fluentcrm_lists_for_selector() : array();
+    $fluentcrm_tags = $fluentcrm_available ? get_fluentcrm_tags_for_selector() : array();
     $broadcast_lists = get_broadcast_lists();
 
     $sources = array(
@@ -60,16 +63,24 @@ function get_recipient_sources()
             'enabled' => true,
         ),
         'mailmint' => array(
-            'label' => __('Lista Mail Mint', 'wc-pbm'),
+            'label' => __('Mail Mint', 'wc-pbm'),
             'enabled' => $mailmint_available && ! empty($mailmint_lists),
         ),
         'mailpoet' => array(
-            'label' => __('Lista MailPoet', 'wc-pbm'),
+            'label' => __('MailPoet', 'wc-pbm'),
             'enabled' => $mailpoet_available && ! empty($mailpoet_lists),
         ),
         'acymailing' => array(
-            'label' => __('Lista AcyMailing', 'wc-pbm'),
+            'label' => __('AcyMailing', 'wc-pbm'),
             'enabled' => $acymailing_available && ! empty($acymailing_lists),
+        ),
+        'fluentcrm_list' => array(
+            'label' => __('FluentCRM', 'wc-pbm'),
+            'enabled' => $fluentcrm_available && ! empty($fluentcrm_lists),
+        ),
+        'fluentcrm_tag' => array(
+            'label' => __('Tag FluentCRM', 'wc-pbm'),
+            'enabled' => $fluentcrm_available && ! empty($fluentcrm_tags),
         ),
         'broadcast_list' => array(
             'label' => __('Broadcast List', 'wc-pbm'),
@@ -339,6 +350,98 @@ function get_acymailing_lists_for_selector()
  * @param string $key  Clave.
  * @return mixed
  */
+function is_fluentcrm_available()
+{
+    return function_exists('FluentCrmApi')
+        && class_exists('\\FluentCrm\\App\\Models\\Lists')
+        && class_exists('\\FluentCrm\\App\\Models\\Tag')
+        && class_exists('\\FluentCrm\\App\\Models\\Subscriber');
+}
+
+function get_fluentcrm_lists_for_selector()
+{
+    if (! is_fluentcrm_available()) {
+        return array();
+    }
+
+    try {
+        $lists = \FluentCrm\App\Models\Lists::orderBy('title', 'ASC')->get();
+    } catch (\Throwable $e) {
+        return array();
+    }
+
+    return format_fluentcrm_terms_for_selector($lists);
+}
+
+function get_fluentcrm_tags_for_selector()
+{
+    if (! is_fluentcrm_available()) {
+        return array();
+    }
+
+    try {
+        $tags = \FluentCrm\App\Models\Tag::orderBy('title', 'ASC')->get();
+    } catch (\Throwable $e) {
+        return array();
+    }
+
+    return format_fluentcrm_terms_for_selector($tags);
+}
+
+function format_fluentcrm_terms_for_selector($terms)
+{
+    if (is_object($terms) && method_exists($terms, 'toArray')) {
+        $terms = $terms->toArray();
+    } elseif (is_object($terms) && method_exists($terms, 'all')) {
+        $terms = $terms->all();
+    }
+
+    $result = array();
+    foreach ((array) $terms as $term) {
+        $id = absint(get_fluentcrm_item_value($term, 'id'));
+        $title = sanitize_text_field((string) get_fluentcrm_item_value($term, 'title'));
+        if ($id < 1 || '' === $title) {
+            continue;
+        }
+
+        $result[] = array(
+            'id' => $id,
+            'name' => $title,
+        );
+    }
+
+    return $result;
+}
+
+function get_fluentcrm_item_value($item, $key)
+{
+    if (is_array($item) && array_key_exists($key, $item)) {
+        return $item[$key];
+    }
+
+    if (is_object($item)) {
+        if (isset($item->{$key})) {
+            return $item->{$key};
+        }
+
+        if (method_exists($item, 'getAttribute')) {
+            $value = $item->getAttribute($key);
+            if (null !== $value) {
+                return $value;
+            }
+        }
+
+        if (method_exists($item, 'toArray')) {
+            $array = $item->toArray();
+            if (is_array($array) && array_key_exists($key, $array)) {
+                return $array[$key];
+            }
+        }
+    }
+
+    return '';
+}
+
 function get_acymailing_item_value($item, $key)
 {
     if (is_array($item) && isset($item[$key])) {
@@ -857,6 +960,14 @@ function get_recipients_by_source($source, $args = array())
         return get_recipients_from_acymailing_list(absint($args['acymailing_list_id'] ?? 0));
     }
 
+    if ('fluentcrm_list' === $source) {
+        return get_recipients_from_fluentcrm_list(absint($args['fluentcrm_list_id'] ?? 0));
+    }
+
+    if ('fluentcrm_tag' === $source) {
+        return get_recipients_from_fluentcrm_tag(absint($args['fluentcrm_tag_id'] ?? 0));
+    }
+
     if ('broadcast_list' === $source) {
         return get_recipients_from_broadcast_list(sanitize_text_field($args['broadcast_list_id'] ?? ''));
     }
@@ -1239,6 +1350,87 @@ function get_acymailing_subscribers_count($list_id)
 
     try {
         return absint($list_class->getSubscribersCount(array($list_id)));
+    } catch (\Throwable $e) {
+        return 0;
+    }
+}
+
+function get_recipients_from_fluentcrm_list($list_id)
+{
+    return get_recipients_from_fluentcrm_term('lists', $list_id);
+}
+
+function get_recipients_from_fluentcrm_tag($tag_id)
+{
+    return get_recipients_from_fluentcrm_term('tags', $tag_id);
+}
+
+function get_recipients_from_fluentcrm_term($type, $term_id)
+{
+    if (! is_fluentcrm_available() || ! $term_id) {
+        return array();
+    }
+
+    try {
+        $query_args = array(
+            'with' => array(),
+            'statuses' => array('subscribed'),
+            'limit' => false,
+            'offset' => false,
+        );
+
+        if ('tags' === $type) {
+            $query_args['tags'] = array(absint($term_id));
+        } else {
+            $query_args['lists'] = array(absint($term_id));
+        }
+
+        $subscribers = FluentCrmApi('contacts')->query($query_args)->get();
+    } catch (\Throwable $e) {
+        return array();
+    }
+
+    if (is_object($subscribers) && method_exists($subscribers, 'toArray')) {
+        $subscribers = $subscribers->toArray();
+    } elseif (is_object($subscribers) && method_exists($subscribers, 'all')) {
+        $subscribers = $subscribers->all();
+    }
+
+    $recipients = array();
+    foreach ((array) $subscribers as $subscriber) {
+        $email = sanitize_email((string) get_fluentcrm_item_value($subscriber, 'email'));
+        if (! is_email($email) || 'subscribed' !== (string) get_fluentcrm_item_value($subscriber, 'status')) {
+            continue;
+        }
+
+        $first_name = sanitize_text_field((string) get_fluentcrm_item_value($subscriber, 'first_name'));
+        $last_name = sanitize_text_field((string) get_fluentcrm_item_value($subscriber, 'last_name'));
+
+        if (! isset($recipients[$email])) {
+            $recipients[$email] = array(
+                'email' => $email,
+                'name' => trim($first_name . ' ' . $last_name),
+            );
+        }
+    }
+
+    return $recipients;
+}
+
+function get_fluentcrm_term_subscribers_count($type, $term_id)
+{
+    if (! is_fluentcrm_available() || ! $term_id) {
+        return 0;
+    }
+
+    try {
+        if ('tags' === $type) {
+            $term = \FluentCrm\App\Models\Tag::find(absint($term_id));
+        } else {
+            $term = \FluentCrm\App\Models\Lists::find(absint($term_id));
+        }
+
+        return $term && method_exists($term, 'countByStatus') ? absint($term->countByStatus('subscribed')) : 0;
     } catch (\Throwable $e) {
         return 0;
     }
