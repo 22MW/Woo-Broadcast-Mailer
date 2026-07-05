@@ -9,9 +9,9 @@
 
 ## Estado actual
 
-- Estado: release estable `2.7.0` en preparación.
-- En curso: consolidar MailPoet, AcyMailing y FluentCRM en release estable.
-- Último cambio confirmado: `2.6.0.1` pusheado a `devWooBM` con FluentCRM.
+- Estado: release estable `2.7.0` publicado en `devWooBM` y tag `v2.7.0`.
+- En curso: nada crítico.
+- Último cambio confirmado: `a0656b9 release(wcbm): 2.7.0`.
 
 ## Hechos confirmados
 
@@ -34,7 +34,7 @@
 
 ## Próximo paso recomendado
 
-- Validar, commitear, etiquetar y publicar `2.7.0`.
+- Crear GitHub Release/ZIP si se necesita distribución pública.
 
 ## Lectura recomendada
 
