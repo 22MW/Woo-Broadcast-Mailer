@@ -1,10 +1,8 @@
 # Changelog
 
-Todos los cambios relevantes del proyecto se documentan en este archivo.
+## 2.7.0
 
-## Unreleased
-
-- Versión dev `2.6.0.1` preparada para consolidar nuevas fuentes de audiencia externas.
+- Consolidada la versión dev `2.6.0.1` con nuevas fuentes de audiencia externas.
 - Añadida fuente de audiencia MailPoet usando la API pública de MailPoet.
 - Incluidas listas MailPoet normales y listas predeterminadas/privadas de usuarios WordPress y clientes WooCommerce.
 - Limitada la resolución de destinatarios MailPoet a suscriptores con estado `subscribed`.

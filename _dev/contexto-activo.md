@@ -5,13 +5,13 @@
 - Nombre: Woo Broadcast Mailer
 - Ruta: `/Users/22mw/Local Sites/plugins/app/public/wp-content/plugins/Woo-Broadcast-Mailer/`
 - Rama: `devWooBM`
-- Versión actual: `2.6.0.1`
+- Versión actual: `2.7.0`
 
 ## Estado actual
 
-- Estado: integración FluentCRM preparada para commit/push dev y release posterior.
-- En curso: fuentes de audiencia FluentCRM por listas y tags.
-- Último cambio confirmado: MailPoet y AcyMailing ya integrados en rama dev antes de FluentCRM.
+- Estado: release estable `2.7.0` en preparación.
+- En curso: consolidar MailPoet, AcyMailing y FluentCRM en release estable.
+- Último cambio confirmado: `2.6.0.1` pusheado a `devWooBM` con FluentCRM.
 
 ## Hechos confirmados
 
@@ -34,7 +34,7 @@
 
 ## Próximo paso recomendado
 
-- Validar, commitear y pushear `2.6.0.1` a `devWooBM`; después preparar release estable consolidada.
+- Validar, commitear, etiquetar y publicar `2.7.0`.
 
 ## Lectura recomendada
 
