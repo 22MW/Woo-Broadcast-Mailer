@@ -51,6 +51,8 @@ function get_recipient_sources()
     $fluentcrm_available = is_fluentcrm_available();
     $fluentcrm_lists = $fluentcrm_available ? get_fluentcrm_lists_for_selector() : array();
     $fluentcrm_tags = $fluentcrm_available ? get_fluentcrm_tags_for_selector() : array();
+    $newsletter_available = is_newsletter_available();
+    $newsletter_lists = $newsletter_available ? get_newsletter_lists_for_selector() : array();
     $broadcast_lists = get_broadcast_lists();
 
     $sources = array(
@@ -81,6 +83,10 @@ function get_recipient_sources()
         'fluentcrm_tag' => array(
             'label' => __('Tag FluentCRM', 'wc-pbm'),
             'enabled' => $fluentcrm_available && ! empty($fluentcrm_tags),
+        ),
+        'newsletter' => array(
+            'label' => __('Newsletter', 'wc-pbm'),
+            'enabled' => $newsletter_available && ! empty($newsletter_lists),
         ),
         'broadcast_list' => array(
             'label' => __('Broadcast List', 'wc-pbm'),
@@ -263,6 +269,160 @@ function get_mailpoet_item_value($item, $key)
     }
 
     return '';
+}
+
+/**
+ * Comprueba si el plugin Newsletter (Stefano Lissa) está disponible.
+ *
+ * @return bool
+ */
+function is_newsletter_available()
+{
+    global $wpdb;
+
+    if (! class_exists('\\Newsletter') || ! defined('NEWSLETTER_USERS_TABLE')) {
+        return false;
+    }
+
+    $table = NEWSLETTER_USERS_TABLE;
+    $exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table));
+
+    return (bool) $exists;
+}
+
+/**
+ * Obtiene el número máximo de listas soportado por Newsletter.
+ *
+ * @return int
+ */
+function get_newsletter_list_max()
+{
+    return defined('NEWSLETTER_LIST_MAX') ? (int) NEWSLETTER_LIST_MAX : 40;
+}
+
+/**
+ * Obtiene listas de Newsletter para selector.
+ *
+ * @return array
+ */
+function get_newsletter_lists_for_selector()
+{
+    if (! is_newsletter_available()) {
+        return array();
+    }
+
+    try {
+        $lists = \Newsletter::instance()->get_lists();
+    } catch (\Throwable $e) {
+        return array();
+    }
+
+    if (! is_array($lists)) {
+        return array();
+    }
+
+    $result = array();
+    foreach ($lists as $list) {
+        if (! is_object($list)) {
+            continue;
+        }
+
+        $id = absint($list->id ?? 0);
+        $name = sanitize_text_field((string) ($list->name ?? ''));
+        if ($id < 1 || $id > get_newsletter_list_max() || '' === $name) {
+            continue;
+        }
+
+        $result[] = array(
+            'id'   => $id,
+            'name' => $name,
+        );
+    }
+
+    return $result;
+}
+
+/**
+ * Obtiene destinatarios confirmados desde una lista de Newsletter.
+ *
+ * @param int $list_id ID de lista (1-N).
+ * @return array
+ */
+function get_recipients_from_newsletter_list($list_id)
+{
+    global $wpdb;
+
+    $list_id = absint($list_id);
+    if (! is_newsletter_available() || $list_id < 1 || $list_id > get_newsletter_list_max()) {
+        return array();
+    }
+
+    $table = NEWSLETTER_USERS_TABLE;
+    $column = 'list_' . $list_id; // Validado como entero 1-40, no es input crudo.
+
+    $results = $wpdb->get_results(
+        $wpdb->prepare(
+            "SELECT email, name, surname
+             FROM {$table}
+             WHERE status = %s
+               AND {$column} = 1
+               AND email <> ''",
+            'C'
+        )
+    );
+
+    if (empty($results)) {
+        return array();
+    }
+
+    $recipients = array();
+    foreach ($results as $row) {
+        $email = sanitize_email((string) $row->email);
+        if (! is_email($email)) {
+            continue;
+        }
+
+        $name = sanitize_text_field((string) $row->name);
+        $surname = sanitize_text_field((string) $row->surname);
+        $full_name = trim($name . ' ' . $surname);
+
+        if (! isset($recipients[$email])) {
+            $recipients[$email] = array(
+                'email' => $email,
+                'name'  => $full_name,
+            );
+        }
+    }
+
+    return $recipients;
+}
+
+/**
+ * Obtiene conteo de suscriptores confirmados de una lista de Newsletter.
+ *
+ * @param int $list_id ID de lista.
+ * @return int
+ */
+function get_newsletter_subscribers_count($list_id)
+{
+    global $wpdb;
+
+    $list_id = absint($list_id);
+    if (! is_newsletter_available() || $list_id < 1 || $list_id > get_newsletter_list_max()) {
+        return 0;
+    }
+
+    $table = NEWSLETTER_USERS_TABLE;
+    $column = 'list_' . $list_id;
+
+    $count = $wpdb->get_var(
+        $wpdb->prepare(
+            "SELECT COUNT(*) FROM {$table} WHERE status = %s AND {$column} = 1 AND email <> ''",
+            'C'
+        )
+    );
+
+    return absint($count);
 }
 
 /**
@@ -966,6 +1126,10 @@ function get_recipients_by_source($source, $args = array())
 
     if ('fluentcrm_tag' === $source) {
         return get_recipients_from_fluentcrm_tag(absint($args['fluentcrm_tag_id'] ?? 0));
+    }
+
+    if ('newsletter' === $source) {
+        return get_recipients_from_newsletter_list(absint($args['newsletter_list_id'] ?? 0));
     }
 
     if ('broadcast_list' === $source) {

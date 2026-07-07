@@ -153,6 +153,7 @@ async function fetchRecipientCount(source, selectorValue, nonce) {
   params.append('acymailing_list_id', source === 'acymailing' ? selectorValue : '');
   params.append('fluentcrm_list_id', source === 'fluentcrm_list' ? selectorValue : '');
   params.append('fluentcrm_tag_id', source === 'fluentcrm_tag' ? selectorValue : '');
+  params.append('newsletter_list_id', source === 'newsletter' ? selectorValue : '');
   params.append('broadcast_list_id', source === 'broadcast_list' ? selectorValue : '');
   params.append('nonce', nonce || '');
 
@@ -661,6 +662,7 @@ export default function App() {
     params.append('acymailing_list_id', '');
     params.append('fluentcrm_list_id', '');
     params.append('fluentcrm_tag_id', '');
+    params.append('newsletter_list_id', '');
     params.append('audience_items', JSON.stringify(globalAudience.map((item) => ({ source: item.source, selectorValue: item.selectorValue }))));
     params.append('manual_emails', JSON.stringify(manualEmails));
     params.append('excluded_emails', JSON.stringify(excludedPreviewEmails));
@@ -951,6 +953,7 @@ export default function App() {
     params.append('acymailing_list_id', '');
     params.append('fluentcrm_list_id', '');
     params.append('fluentcrm_tag_id', '');
+    params.append('newsletter_list_id', '');
     params.append('audience_items', JSON.stringify(globalAudience.map((item) => ({ source: item.source, selectorValue: item.selectorValue }))));
     params.append('manual_emails', JSON.stringify(manualEmails));
     params.append('excluded_emails', JSON.stringify(excludedPreviewEmails));

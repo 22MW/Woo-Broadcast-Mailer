@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0
+
+- Añadida fuente de audiencia Newsletter: integración con listas públicas y privadas del plugin Newsletter.
+- Integrada Newsletter en selector, búsqueda, conteo, preview, audiencia global y envíos masivos.
+- Limitada la resolución de destinatarios Newsletter a suscriptores con estado confirmado (`C`).
+- QA completada: 8 puntos de validación con Newsletter activo.
+
 ## 2.7.0
 
 - Consolidada la versión dev `2.6.0.1` con nuevas fuentes de audiencia externas.

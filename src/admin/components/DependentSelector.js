@@ -23,6 +23,9 @@ const SOURCE_CONFIG = {
   fluentcrm_tag: {
     title: __('Tags FluentCRM', 'wc-pbm'),
   },
+  newsletter: {
+    title: __('Listas Newsletter', 'wc-pbm'),
+  },
 };
 
 function renderItemLabel(item, countByKey, source) {

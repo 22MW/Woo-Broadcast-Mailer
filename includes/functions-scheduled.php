@@ -357,6 +357,9 @@ function get_delivery_audience_label($email, $delivery_meta)
         if (! empty($sources['fluentcrm_tag'])) {
             $parts[] = sprintf(__('FluentCRM tags: %d', 'wc-pbm'), (int) $sources['fluentcrm_tag']);
         }
+        if (! empty($sources['newsletter'])) {
+            $parts[] = sprintf(__('Newsletter: %d', 'wc-pbm'), (int) $sources['newsletter']);
+        }
         if (! empty($sources['manual'])) {
             $parts[] = sprintf(__('Manuales: %d', 'wc-pbm'), (int) $sources['manual']);
         }
@@ -522,6 +525,15 @@ function get_delivery_audience_selector_label($source, $selector_value)
         return sprintf(__('Tag FluentCRM #%d', 'wc-pbm'), absint($selector_value));
     }
 
+    if ('newsletter' === $source) {
+        foreach (get_newsletter_lists_for_selector() as $list) {
+            if ((string) ($list['id'] ?? '') === (string) $selector_value) {
+                return (string) $list['name'] . ' (#' . absint($list['id']) . ')';
+            }
+        }
+        return sprintf(__('Lista Newsletter #%d', 'wc-pbm'), absint($selector_value));
+    }
+
     if ('broadcast_list' === $source) {
         $lists = get_broadcast_lists();
         if (! empty($lists[$selector_value]['name'])) {
@@ -549,6 +561,7 @@ function get_delivery_audience_item_count($source, $selector_value)
         'acymailing_list_id' => 'acymailing' === $source ? absint($selector_value) : 0,
         'fluentcrm_list_id' => 'fluentcrm_list' === $source ? absint($selector_value) : 0,
         'fluentcrm_tag_id' => 'fluentcrm_tag' === $source ? absint($selector_value) : 0,
+        'newsletter_list_id' => 'newsletter' === $source ? absint($selector_value) : 0,
         'broadcast_list_id' => 'broadcast_list' === $source ? $selector_value : '',
     );
 
@@ -566,6 +579,10 @@ function get_delivery_audience_item_count($source, $selector_value)
 
     if ('fluentcrm_tag' === $source) {
         return get_fluentcrm_term_subscribers_count('tags', absint($selector_value));
+    }
+
+    if ('newsletter' === $source) {
+        return get_newsletter_subscribers_count(absint($selector_value));
     }
 
     $recipients = get_recipients_by_source($source, $args);
