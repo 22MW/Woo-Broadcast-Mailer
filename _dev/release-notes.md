@@ -1,5 +1,15 @@
 # Release notes internas
 
+## 2.9.0 — Release publicada — 2026-07-07
+
+- Añadido soporte multiidioma (i18n) al admin: español (es_ES) e inglés (en_US), fallback a en_US para cualquier otro locale.
+- `wp_set_script_translations()` en los dos enqueue points del admin React (panel principal + Editor de emails), `load_plugin_textdomain()` con filtro `plugin_locale`.
+- 329 strings traducidas (React + PHP): `.pot`, `.po` (es_ES, en_US), `.mo` compilados por el usuario, `.json` para React.
+- Corregido bug de nomenclatura: `wp_set_script_translations()` espera el archivo JSON como `{domain}-{locale}-{handle}.json` directamente en la carpeta pasada como `$path` (no en subcarpeta `js/`); el nombre y ubicación iniciales estaban mal, lo que impedía cargar las traducciones en React.
+- QA visual pendiente de confirmación final del usuario tras el fix de nomenclatura.
+- Validaciones ejecutadas: `git diff --check` ok, `.mo` verificados (330 entradas cada uno, magic number correcto). `php -l` no ejecutado (sin PHP disponible en el entorno de este agente).
+- No incluido: idioma francés (fuera de alcance, decisión de usuario), plurales `_n()` (no hay casos en el admin actual).
+
 ## 2.6.0 — Release publicada — 2026-07-02
 
 - Consolida UI5: sistema toast React admin estilo AuthGate para mensajes principales del panel.

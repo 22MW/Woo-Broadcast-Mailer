@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.0
+
+- Añadido soporte multiidioma (i18n) al panel admin: español (es_ES) e inglés (en_US), con inglés como fallback para locales no soportados.
+- Integrado `wp_set_script_translations()` en los dos puntos de enqueue del admin React (panel principal y Editor de emails).
+- Corregido `load_plugin_textdomain()` con filtros `plugin_locale` (PHP) para el fallback de idioma.
+- Traducidas 329 strings del admin (React y PHP) con archivos `.pot`, `.po`, `.mo` y `.json` en `languages/`.
+
 ## 2.8.0
 
 - Añadida fuente de audiencia Newsletter: integración con listas públicas y privadas del plugin Newsletter.

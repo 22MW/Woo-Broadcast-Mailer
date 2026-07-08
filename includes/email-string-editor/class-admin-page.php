@@ -114,6 +114,8 @@ class Admin_Page
             true
         );
 
+        wp_set_script_translations('pbm-admin-react', 'wc-pbm', plugin_dir_path($plugin_file) . 'languages');
+
         wp_localize_script(
             'pbm-admin-react',
             'pbmEmailEditor',

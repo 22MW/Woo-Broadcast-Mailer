@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Woo Broadcast Mailer
  * Description: Sistema de envío masivo de emails: envía a compradores de productos específicos o programa envíos por rol de usuario. Compatible con HPOS y Action Scheduler.
- * Version: 2.8.0
+ * Version: 2.9.0
  * Author: 22MW · The Capricho Studio
  * Author URI: https://22mw.online
  * License: GPLv2 or later
@@ -21,6 +21,41 @@
 namespace WC_Product_Broadcast_Mailer;
 
 defined('ABSPATH') || exit;
+
+/**
+ * Establece fallback a en_US para locales no soportados (textdomain PHP).
+ *
+ * @param string $locale Locale actual.
+ * @param string $domain Text domain.
+ * @return string
+ */
+function set_fallback_locale($locale, $domain)
+{
+    if ('wc-pbm' !== $domain) {
+        return $locale;
+    }
+
+    return 'es_ES' === $locale ? 'es_ES' : 'en_US';
+}
+add_filter('plugin_locale', __NAMESPACE__ . '\\set_fallback_locale', 10, 2);
+
+/**
+ * Establece fallback a en_US para locales no soportados (traducciones JS).
+ *
+ * @param string $locale Locale actual.
+ * @param string $handle Handle del script.
+ * @param string $domain Text domain.
+ * @return string
+ */
+function set_fallback_locale_script($locale, $handle, $domain)
+{
+    if ('wc-pbm' !== $domain) {
+        return $locale;
+    }
+
+    return 'es_ES' === $locale ? 'es_ES' : 'en_US';
+}
+add_filter('load_script_translation_file_locale', __NAMESPACE__ . '\\set_fallback_locale_script', 10, 3);
 
 /**
  * Declara compatibilidad con características de WooCommerce
@@ -288,6 +323,9 @@ function enqueue_admin_assets($hook)
             $asset_data['version'] ?? get_plugin_version(),
             true
         );
+
+        wp_set_script_translations('pbm-admin-react', 'wc-pbm', plugin_dir_path(__FILE__) . 'languages');
+
         wp_localize_script(
             'pbm-admin-react',
             'pbmAdminApp',

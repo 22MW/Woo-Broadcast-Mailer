@@ -4,7 +4,7 @@ Tags: woocommerce, email, broadcast, scheduler, mailmint
 Requires at least: 6.5
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 2.6.0
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,11 @@ Incluye:
 3. Ve a WooCommerce > Broadcast Mailer.
 
 == Changelog ==
+
+= 2.9.0 =
+* Añadido soporte multiidioma (i18n) al panel admin: español (es_ES) e inglés (en_US), con inglés como fallback para cualquier otro locale.
+* Integrado `wp_set_script_translations()` en el admin React (panel principal y Editor de emails) y `load_plugin_textdomain()` con fallback de locale en PHP.
+* Traducidas 329 strings del admin (React y PHP) con archivos `.pot`, `.po`, `.mo` y `.json` en `languages/`.
 
 = 2.6.0 =
 * Añadido sistema de toasts en el admin React para mensajes principales de éxito, error y aviso.

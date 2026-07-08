@@ -1,0 +1,1001 @@
+# Spanish translation for Woo Broadcast Mailer
+msgid ""
+msgstr ""
+"Project-Id-Version: Woo Broadcast Mailer 2.9.0\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.4.2\n"
+
+msgid " Broadcast Mailer"
+msgstr " Broadcast Mailer"
+
+msgid "%1$s | Total: %2$d"
+msgstr "%1$s | Total: %2$d"
+
+msgid "%d envíos eliminados"
+msgstr "%d envíos eliminados"
+
+msgid "%d por lote / %d por hora"
+msgstr "%d por lote / %d por hora"
+
+msgid "%s (predeterminada/global WooCommerce)"
+msgstr "%s (predeterminada/global WooCommerce)"
+
+msgid "%s (predeterminada/global WordPress)"
+msgstr "%s (predeterminada/global WordPress)"
+
+msgid "(v%s)"
+msgstr "(v%s)"
+
+msgid "Acciones"
+msgstr "Acciones"
+
+msgid "Action Scheduler está disponible. Los envíos en segundo plano pueden programarse."
+msgstr "Action Scheduler está disponible. Los envíos en segundo plano pueden programarse."
+
+msgid "Action Scheduler no está disponible. No se pudo programar el envío."
+msgstr "Action Scheduler no está disponible. No se pudo programar el envío."
+
+msgid "Action Scheduler no está disponible. No se pueden programar envíos hasta revisar WooCommerce."
+msgstr "Action Scheduler no está disponible. No se pueden programar envíos hasta revisar WooCommerce."
+
+msgid "Actualizar lista"
+msgstr "Actualizar lista"
+
+msgid "AcyMailing"
+msgstr "AcyMailing"
+
+msgid "AcyMailing: %d"
+msgstr "AcyMailing: %d"
+
+msgid "Ajustes"
+msgstr "Ajustes"
+
+msgid "Ajustes guardados."
+msgstr "Ajustes guardados."
+
+msgid "Algunos emails eran inválidos y no se añadieron."
+msgstr "Algunos emails eran inválidos y no se añadieron."
+
+msgid "Alineación"
+msgstr "Alineación"
+
+msgid "Altura"
+msgstr "Altura"
+
+msgid "Ancho imagen %"
+msgstr "Ancho imagen %"
+
+msgid "Anterior"
+msgstr "Anterior"
+
+msgid "Asunto"
+msgstr "Asunto"
+
+msgid "Asunto y mensaje son obligatorios."
+msgstr "Asunto y mensaje son obligatorios."
+
+msgid "Audiencia"
+msgstr "Audiencia"
+
+msgid "Audiencia no definida"
+msgstr "Audiencia no definida"
+
+msgid "Audiencia programada"
+msgstr "Audiencia programada"
+
+msgid "Añade destinatarios antes de enviar."
+msgstr "Añade destinatarios antes de enviar."
+
+msgid "Añade destinatarios antes de previsualizar."
+msgstr "Añade destinatarios antes de previsualizar."
+
+msgid "Añade emails (coma, punto y coma o salto de línea)"
+msgstr "Añade emails (coma, punto y coma o salto de línea)"
+
+msgid "Añadir Destinatarios"
+msgstr "Añadir Destinatarios"
+
+msgid "Añadir a lista global de audiencias"
+msgstr "Añadir a lista global de audiencias"
+
+msgid "Añadir bloques"
+msgstr "Añadir bloques"
+
+msgid "Añadir emails manuales"
+msgstr "Añadir emails manuales"
+
+msgid "Aún no hay elementos añadidos."
+msgstr "Aún no hay elementos añadidos."
+
+msgid "Bloque"
+msgstr "Bloque"
+
+msgid "Bloque manual"
+msgstr "Bloque manual"
+
+msgid "Borde"
+msgstr "Borde"
+
+msgid "Borrar"
+msgstr "Borrar"
+
+msgid "Borrar datos al desinstalar"
+msgstr "Borrar datos al desinstalar"
+
+msgid "Borrar lista"
+msgstr "Borrar lista"
+
+msgid "Borrar seleccionados"
+msgstr "Borrar seleccionados"
+
+msgid "Borrar todos los cancelados"
+msgstr "Borrar todos los cancelados"
+
+msgid "Borrar todos los completados"
+msgstr "Borrar todos los completados"
+
+msgid "Botón"
+msgstr "Botón"
+
+msgid "Broadcast"
+msgstr "Broadcast"
+
+msgid "Broadcast List"
+msgstr "Broadcast List"
+
+msgid "Broadcast List actualizada"
+msgstr "Broadcast List actualizada"
+
+msgid "Broadcast List actualizada."
+msgstr "Broadcast List actualizada."
+
+msgid "Broadcast List eliminada"
+msgstr "Broadcast List eliminada"
+
+msgid "Broadcast List eliminada."
+msgstr "Broadcast List eliminada."
+
+msgid "Broadcast List guardada"
+msgstr "Broadcast List guardada"
+
+msgid "Broadcast List guardada."
+msgstr "Broadcast List guardada."
+
+msgid "Broadcast List no encontrada"
+msgstr "Broadcast List no encontrada"
+
+msgid "Broadcast Lists guardadas"
+msgstr "Broadcast Lists guardadas"
+
+msgid "Broadcast Mailer"
+msgstr "Broadcast Mailer"
+
+msgid "Bruto"
+msgstr "Bruto"
+
+msgid "Busca otras opciones (3+ letras)…"
+msgstr "Busca otras opciones (3+ letras)…"
+
+msgid "Buscando..."
+msgstr "Buscando..."
+
+msgid "Buscar"
+msgstr "Buscar"
+
+msgid "Buscar / cargar strings"
+msgstr "Buscar / cargar strings"
+
+msgid "Buscar en todos los strings"
+msgstr "Buscar en todos los strings"
+
+msgid "Búsqueda completada."
+msgstr "Búsqueda completada."
+
+msgid "Cambio guardado."
+msgstr "Cambio guardado."
+
+msgid "Cambios guardados"
+msgstr "Cambios guardados"
+
+msgid "Cambios guardados."
+msgstr "Cambios guardados."
+
+msgid "Cancelado"
+msgstr "Cancelado"
+
+msgid "Cancelar"
+msgstr "Cancelar"
+
+msgid "Cargando…"
+msgstr "Cargando…"
+
+msgid "Cargar"
+msgstr "Cargar"
+
+msgid "Català"
+msgstr "Català"
+
+msgid "Cerrar"
+msgstr "Cerrar"
+
+msgid "Color"
+msgstr "Color"
+
+msgid "Color fondo"
+msgstr "Color fondo"
+
+msgid "Color texto"
+msgstr "Color texto"
+
+msgid "Completado"
+msgstr "Completado"
+
+msgid "Config. Envío"
+msgstr "Config. Envío"
+
+msgid "Datos no válidos."
+msgstr "Datos no válidos."
+
+msgid "Debes indicar fecha y hora para programar."
+msgstr "Debes indicar fecha y hora para programar."
+
+msgid "Debes seleccionar al menos un elemento."
+msgstr "Debes seleccionar al menos un elemento."
+
+msgid "Deseleccionar todos"
+msgstr "Deseleccionar todos"
+
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgid "Dinámica: recalcular la audiencia al ejecutar"
+msgstr "Dinámica: recalcular la audiencia al ejecutar"
+
+msgid "Duplicados"
+msgstr "Duplicados"
+
+msgid "Editor"
+msgstr "Editor"
+
+msgid "Editor de emails"
+msgstr "Editor de emails"
+
+msgid "Editor de emails WooCommerce"
+msgstr "Editor de emails WooCommerce"
+
+msgid "Editor de emails WooCommerce: busca strings en plantillas de emails y ajusta sus textos por idioma."
+msgstr "Editor de emails WooCommerce: busca strings en plantillas de emails y ajusta sus textos por idioma."
+
+msgid "Ejecutar Ahora"
+msgstr "Ejecutar Ahora"
+
+msgid "Elegir imagen"
+msgstr "Elegir imagen"
+
+msgid "Elementos añadidos a la lista global."
+msgstr "Elementos añadidos a la lista global."
+
+msgid "Elige una plantilla o escribe una búsqueda."
+msgstr "Elige una plantilla o escribe una búsqueda."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Email / plantilla"
+msgstr "Email / plantilla"
+
+msgid "Emails manuales"
+msgstr "Emails manuales"
+
+msgid "Emails manuales añadidos."
+msgstr "Emails manuales añadidos."
+
+msgid "Emails por hora"
+msgstr "Emails por hora"
+
+msgid "En ejecución"
+msgstr "En ejecución"
+
+msgid "English"
+msgstr "English"
+
+msgid "Enviado"
+msgstr "Enviado"
+
+msgid "Enviados"
+msgstr "Enviados"
+
+msgid "Enviar Emails"
+msgstr "Enviar Emails"
+
+msgid "Enviar HTML sin plantilla global"
+msgstr "Enviar HTML sin plantilla global"
+
+msgid "Envío cancelado"
+msgstr "Envío cancelado"
+
+msgid "Envío creado correctamente"
+msgstr "Envío creado correctamente"
+
+msgid "Envío eliminado correctamente"
+msgstr "Envío eliminado correctamente"
+
+msgid "Envío programado correctamente"
+msgstr "Envío programado correctamente"
+
+msgid "Envío programado para ejecución inmediata"
+msgstr "Envío programado para ejecución inmediata"
+
+msgid "Envíos Programados"
+msgstr "Envíos Programados"
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Error al borrar"
+msgstr "Error al borrar"
+
+msgid "Error al cancelar"
+msgstr "Error al cancelar"
+
+msgid "Error al ejecutar"
+msgstr "Error al ejecutar"
+
+msgid "Error al eliminar"
+msgstr "Error al eliminar"
+
+msgid "Error al guardar en base de datos"
+msgstr "Error al guardar en base de datos"
+
+msgid "Error al obtener destinatarios"
+msgstr "Error al obtener destinatarios"
+
+msgid "Error al obtener logs"
+msgstr "Error al obtener logs"
+
+msgid "Error al programar el envío"
+msgstr "Error al programar el envío"
+
+msgid "Error interno. Revisa el log."
+msgstr "Error interno. Revisa el log."
+
+msgid "Error:"
+msgstr "Error:"
+
+msgid "Escribe aquí el contenido destacado."
+msgstr "Escribe aquí el contenido destacado."
+
+msgid "Español"
+msgstr "Español"
+
+msgid "Estado"
+msgstr "Estado"
+
+msgid "Estado Action Scheduler:"
+msgstr "Estado Action Scheduler:"
+
+msgid "Estado inválido"
+msgstr "Estado inválido"
+
+msgid "Eventos por destinatario"
+msgstr "Eventos por destinatario"
+
+msgid "Excluidos: %d"
+msgstr "Excluidos: %d"
+
+msgid "Fallido"
+msgstr "Fallido"
+
+msgid "Fallidos"
+msgstr "Fallidos"
+
+msgid "Faltan datos requeridos"
+msgstr "Faltan datos requeridos"
+
+msgid "Fecha"
+msgstr "Fecha"
+
+msgid "Fecha y hora de envío"
+msgstr "Fecha y hora de envío"
+
+msgid "Fija: usar los destinatarios exactos de esta vista previa"
+msgstr "Fija: usar los destinatarios exactos de esta vista previa"
+
+msgid "Fin"
+msgstr "Fin"
+
+msgid "FluentCRM"
+msgstr "FluentCRM"
+
+msgid "FluentCRM listas: %d"
+msgstr "FluentCRM listas: %d"
+
+msgid "FluentCRM tags: %d"
+msgstr "FluentCRM tags: %d"
+
+msgid "Fondo"
+msgstr "Fondo"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "Fuente"
+msgstr "Fuente"
+
+msgid "Fuente inválida"
+msgstr "Fuente inválida"
+
+msgid "Fuente:"
+msgstr "Fuente:"
+
+msgid "Función"
+msgstr "Función"
+
+msgid "Gestiona listas guardadas: cambia nombre, borra emails y pulsa Actualizar lista para guardar."
+msgstr "Gestiona listas guardadas: cambia nombre, borra emails y pulsa Actualizar lista para guardar."
+
+msgid "Global"
+msgstr "Global"
+
+msgid "Global: "
+msgstr "Global: "
+
+msgid "Guardando..."
+msgstr "Guardando..."
+
+msgid "Guardar"
+msgstr "Guardar"
+
+msgid "Guardar ajustes"
+msgstr "Guardar ajustes"
+
+msgid "Guardar asunto y body"
+msgstr "Guardar asunto y body"
+
+msgid "Guardar como Broadcast List"
+msgstr "Guardar como Broadcast List"
+
+msgid "Guardar personalizaciones"
+msgstr "Guardar personalizaciones"
+
+msgid "ID de producto inválido"
+msgstr "ID de producto inválido"
+
+msgid "ID inválido"
+msgstr "ID inválido"
+
+msgid "IDs inválidos"
+msgstr "IDs inválidos"
+
+msgid "Idioma"
+msgstr "Idioma"
+
+msgid "Idiomas"
+msgstr "Idiomas"
+
+msgid "Imagen"
+msgstr "Imagen"
+
+msgid "Importante:"
+msgstr "Importante:"
+
+msgid "Inicio"
+msgstr "Inicio"
+
+msgid "Insertar"
+msgstr "Insertar"
+
+msgid "Instantáneo"
+msgstr "Instantáneo"
+
+msgid "Italiano"
+msgstr "Italiano"
+
+msgid "La audiencia o configuración cambió. Actualiza la vista previa antes de enviar."
+msgstr "La audiencia o configuración cambió. Actualiza la vista previa antes de enviar."
+
+msgid "La fecha de programación es obligatoria"
+msgstr "La fecha de programación es obligatoria"
+
+msgid "La fecha debe ser futura"
+msgstr "La fecha debe ser futura"
+
+msgid "La fuente seleccionada no está disponible"
+msgstr "La fuente seleccionada no está disponible"
+
+msgid "La lista debe contener al menos un email válido"
+msgstr "La lista debe contener al menos un email válido"
+
+msgid "La plantilla no tiene asunto ni contenido"
+msgstr "La plantilla no tiene asunto ni contenido"
+
+msgid "Las fuentes vivas se recalcularán en la fecha programada. Los emails quitados de la vista previa seguirán excluidos."
+msgstr "Las fuentes vivas se recalcularán en la fecha programada. Los emails quitados de la vista previa seguirán excluidos."
+
+msgid "Legacy"
+msgstr "Legacy"
+
+msgid "Limpiar"
+msgstr "Limpiar"
+
+msgid "Lista AcyMailing #%d"
+msgstr "Lista AcyMailing #%d"
+
+msgid "Lista FluentCRM #%d"
+msgstr "Lista FluentCRM #%d"
+
+msgid "Lista Mail Mint #%d"
+msgstr "Lista Mail Mint #%d"
+
+msgid "Lista MailPoet #%d"
+msgstr "Lista MailPoet #%d"
+
+msgid "Lista Newsletter #%d"
+msgstr "Lista Newsletter #%d"
+
+msgid "Lista de AcyMailing inválida"
+msgstr "Lista de AcyMailing inválida"
+
+msgid "Lista de FluentCRM inválida"
+msgstr "Lista de FluentCRM inválida"
+
+msgid "Lista de Mail Mint inválida"
+msgstr "Lista de Mail Mint inválida"
+
+msgid "Lista de MailPoet inválida"
+msgstr "Lista de MailPoet inválida"
+
+msgid "Lista de Newsletter inválida"
+msgstr "Lista de Newsletter inválida"
+
+msgid "Lista global combinada"
+msgstr "Lista global combinada"
+
+msgid "Lista global de audiencias"
+msgstr "Lista global de audiencias"
+
+msgid "Listas AcyMailing"
+msgstr "Listas AcyMailing"
+
+msgid "Listas FluentCRM"
+msgstr "Listas FluentCRM"
+
+msgid "Listas Mail Mint"
+msgstr "Listas Mail Mint"
+
+msgid "Listas MailPoet"
+msgstr "Listas MailPoet"
+
+msgid "Listas Newsletter"
+msgstr "Listas Newsletter"
+
+msgid "Listas: %d"
+msgstr "Listas: %d"
+
+msgid "Logs de Envío"
+msgstr "Logs de Envío"
+
+msgid "Logs de envío"
+msgstr "Logs de envío"
+
+msgid "Los correos se enviarán en segundo plano usando Action Scheduler."
+msgstr "Los correos se enviarán en segundo plano usando Action Scheduler."
+
+msgid "Los emails manuales ya estaban añadidos."
+msgstr "Los emails manuales ya estaban añadidos."
+
+msgid "Mail Mint"
+msgstr "Mail Mint"
+
+msgid "Mail Mint no disponible"
+msgstr "Mail Mint no disponible"
+
+msgid "MailPoet"
+msgstr "MailPoet"
+
+msgid "MailPoet: %d"
+msgstr "MailPoet: %d"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Manuales: %d"
+msgstr "Manuales: %d"
+
+msgid "Margen"
+msgstr "Margen"
+
+msgid "Mensaje"
+msgstr "Mensaje"
+
+msgid "Monitoriza el progreso aquí"
+msgstr "Monitoriza el progreso aquí"
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "Newsletter: %d"
+msgstr "Newsletter: %d"
+
+msgid "No hay cambios guardados todavía."
+msgstr "No hay cambios guardados todavía."
+
+msgid "No hay contenido de mensaje para guardar."
+msgstr "No hay contenido de mensaje para guardar."
+
+msgid "No hay elementos seleccionados"
+msgstr "No hay elementos seleccionados"
+
+msgid "No hay emails en la vista previa para guardar."
+msgstr "No hay emails en la vista previa para guardar."
+
+msgid "No hay emails para añadir."
+msgstr "No hay emails para añadir."
+
+msgid "No hay emails válidos para guardar"
+msgstr "No hay emails válidos para guardar"
+
+msgid "No hay envíos registrados."
+msgstr "No hay envíos registrados."
+
+msgid "No hay logs disponibles."
+msgstr "No hay logs disponibles."
+
+msgid "No quedan destinatarios después de las exclusiones temporales"
+msgstr "No quedan destinatarios después de las exclusiones temporales"
+
+msgid "No se encontraron destinatarios"
+msgstr "No se encontraron destinatarios"
+
+msgid "No se encontraron usuarios con ese rol"
+msgstr "No se encontraron usuarios con ese rol"
+
+msgid "No se pudieron programar lotes de envío"
+msgstr "No se pudieron programar lotes de envío"
+
+msgid "No se pudo actualizar la lista."
+msgstr "No se pudo actualizar la lista."
+
+msgid "No se pudo borrar la lista."
+msgstr "No se pudo borrar la lista."
+
+msgid "No se pudo borrar la plantilla."
+msgstr "No se pudo borrar la plantilla."
+
+msgid "No se pudo guardar la lista."
+msgstr "No se pudo guardar la lista."
+
+msgid "No se pudo guardar la plantilla."
+msgstr "No se pudo guardar la plantilla."
+
+msgid "No se pudo procesar la solicitud."
+msgstr "No se pudo procesar la solicitud."
+
+msgid "Nombre"
+msgstr "Nombre"
+
+msgid "Nombre de plantilla"
+msgstr "Nombre de plantilla"
+
+msgid "Nombre para Broadcast List"
+msgstr "Nombre para Broadcast List"
+
+msgid "Nombre para Broadcast List (opcional: si queda vacío se usa fecha/hora)"
+msgstr "Nombre para Broadcast List (opcional: si queda vacío se usa fecha/hora)"
+
+msgid "Ocultar"
+msgstr "Ocultar"
+
+msgid "Ocultar este texto"
+msgstr "Ocultar este texto"
+
+msgid "Oculto"
+msgstr "Oculto"
+
+msgid "Origen"
+msgstr "Origen"
+
+msgid "Original"
+msgstr "Original"
+
+msgid "Padding"
+msgstr "Padding"
+
+msgid "Parámetros de envío inválidos"
+msgstr "Parámetros de envío inválidos"
+
+msgid "Pendiente"
+msgstr "Pendiente"
+
+msgid "Permisos insuficientes"
+msgstr "Permisos insuficientes"
+
+msgid "Permisos insuficientes."
+msgstr "Permisos insuficientes."
+
+msgid "Personalización eliminada."
+msgstr "Personalización eliminada."
+
+msgid "Personalización por idioma"
+msgstr "Personalización por idioma"
+
+msgid "Personalizado"
+msgstr "Personalizado"
+
+msgid "Plantilla"
+msgstr "Plantilla"
+
+msgid "Plantilla cargada en el asunto y mensaje."
+msgstr "Plantilla cargada en el asunto y mensaje."
+
+msgid "Plantilla eliminada"
+msgstr "Plantilla eliminada"
+
+msgid "Plantilla eliminada."
+msgstr "Plantilla eliminada."
+
+msgid "Plantilla guardada"
+msgstr "Plantilla guardada"
+
+msgid "Plantilla guardada."
+msgstr "Plantilla guardada."
+
+msgid "Plantilla no encontrada"
+msgstr "Plantilla no encontrada"
+
+msgid "Plantilla no válida."
+msgstr "Plantilla no válida."
+
+msgid "Plantillas"
+msgstr "Plantillas"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Primero debes hacer una vista previa."
+msgstr "Primero debes hacer una vista previa."
+
+msgid "Producto #%d"
+msgstr "Producto #%d"
+
+msgid "Producto Woo"
+msgstr "Producto Woo"
+
+msgid "Productos Woo"
+msgstr "Productos Woo"
+
+msgid "Productos: %d"
+msgstr "Productos: %d"
+
+msgid "Programado"
+msgstr "Programado"
+
+msgid "Programando envíos..."
+msgstr "Programando envíos..."
+
+msgid "Programar envío"
+msgstr "Programar envío"
+
+msgid "Propio"
+msgstr "Propio"
+
+msgid "Página"
+msgstr "Página"
+
+msgid "Quitar"
+msgstr "Quitar"
+
+msgid "Quitar email de este envío"
+msgstr "Quitar email de este envío"
+
+msgid "Resultados para: %s"
+msgstr "Resultados para: %s"
+
+msgid "Resumen estimado:"
+msgstr "Resumen estimado:"
+
+msgid "Resumen por lote"
+msgstr "Resumen por lote"
+
+msgid "Rol WP"
+msgstr "Rol WP"
+
+msgid "Rol inválido"
+msgstr "Rol inválido"
+
+msgid "Rol: %s"
+msgstr "Rol: %s"
+
+msgid "Roles WP"
+msgstr "Roles WP"
+
+msgid "Roles: %d"
+msgstr "Roles: %d"
+
+msgid "Se han detectado datos antiguos en wc_custom_email_strings. Se muestran como compatibilidad, sin migración automática."
+msgstr "Se han detectado datos antiguos en wc_custom_email_strings. Se muestran como compatibilidad, sin migración automática."
+
+msgid "Se programaron %1$d lotes para %2$d destinatarios. Revisa WooCommerce > Estado > Acciones Programadas."
+msgstr "Se programaron %1$d lotes para %2$d destinatarios. Revisa WooCommerce > Estado > Acciones Programadas."
+
+msgid "Selecciona un producto..."
+msgstr "Selecciona un producto..."
+
+msgid "Selecciona un rol..."
+msgstr "Selecciona un rol..."
+
+msgid "Selecciona una lista..."
+msgstr "Selecciona una lista..."
+
+msgid "Selecciona una plantilla o busca una palabra para ver strings editables."
+msgstr "Selecciona una plantilla o busca una palabra para ver strings editables."
+
+msgid "Seleccionados: "
+msgstr "Seleccionados: "
+
+msgid "Seleccionar imagen"
+msgstr "Seleccionar imagen"
+
+msgid "Seleccionar todos"
+msgstr "Seleccionar todos"
+
+msgid "Separador"
+msgstr "Separador"
+
+msgid "Shortcodes disponibles: {customer_name}, {first_name}, {last_name}, {email}, {current_date}."
+msgstr "Shortcodes disponibles: {customer_name}, {first_name}, {last_name}, {email}, {current_date}."
+
+msgid "Si está activo, se eliminarán las tablas y la opción del plugin al desinstalar."
+msgstr "Si está activo, se eliminarán las tablas y la opción del plugin al desinstalar."
+
+msgid "Si no eliges plantilla, la búsqueda recorre todas las plantillas permitidas."
+msgstr "Si no eliges plantilla, la búsqueda recorre todas las plantillas permitidas."
+
+msgid "Siguiente"
+msgstr "Siguiente"
+
+msgid "Sin resultados"
+msgstr "Sin resultados"
+
+msgid "Solo se pueden eliminar envíos completados, cancelados, fallidos o en ejecución sin acciones pendientes"
+msgstr "Solo se pueden eliminar envíos completados, cancelados, fallidos o en ejecución sin acciones pendientes"
+
+msgid "String / email"
+msgstr "String / email"
+
+msgid "Tag FluentCRM"
+msgstr "Tag FluentCRM"
+
+msgid "Tag FluentCRM #%d"
+msgstr "Tag FluentCRM #%d"
+
+msgid "Tag de FluentCRM inválido"
+msgstr "Tag de FluentCRM inválido"
+
+msgid "Tags FluentCRM"
+msgstr "Tags FluentCRM"
+
+msgid "Tamaño de lote"
+msgstr "Tamaño de lote"
+
+msgid "Tema hijo"
+msgstr "Tema hijo"
+
+msgid "Tema padre"
+msgstr "Tema padre"
+
+msgid "Texto botón"
+msgstr "Texto botón"
+
+msgid "Tipo"
+msgstr "Tipo"
+
+msgid "Todas las plantillas al buscar"
+msgstr "Todas las plantillas al buscar"
+
+msgid "Todos los emails son inválidos."
+msgstr "Todos los emails son inválidos."
+
+msgid "Total de destinatarios únicos:"
+msgstr "Total de destinatarios únicos:"
+
+msgid "Total mensajes"
+msgstr "Total mensajes"
+
+msgid "Traducción actual:"
+msgstr "Traducción actual:"
+
+msgid "Traducción actual: %s"
+msgstr "Traducción actual: %s"
+
+msgid "URL botón"
+msgstr "URL botón"
+
+msgid "URL imagen"
+msgstr "URL imagen"
+
+msgid "Usar imagen"
+msgstr "Usar imagen"
+
+msgid "Ver"
+msgstr "Ver"
+
+msgid "Ver Logs"
+msgstr "Ver Logs"
+
+msgid "Ver envíos programados y logs"
+msgstr "Ver envíos programados y logs"
+
+msgid "WooCommerce Bookings"
+msgstr "WooCommerce Bookings"
+
+msgid "WooCommerce Memberships"
+msgstr "WooCommerce Memberships"
+
+msgid "WooCommerce Subscriptions"
+msgstr "WooCommerce Subscriptions"
+
+msgid "WooCommerce bloques email"
+msgstr "WooCommerce bloques email"
+
+msgid "WooCommerce clases email"
+msgstr "WooCommerce clases email"
+
+msgid "WooCommerce core"
+msgstr "WooCommerce core"
+
+msgid "cancelados"
+msgstr "cancelados"
+
+msgid "completados"
+msgstr "completados"
+
+msgid "emails"
+msgstr "emails"
+
+msgid "lotes"
+msgstr "lotes"
+
+msgid "min entre lotes"
+msgstr "min entre lotes"
+
+msgid "wp_mail devolvió false"
+msgstr "wp_mail devolvió false"
+
+msgid "¿Borrar esta Broadcast List?"
+msgstr "¿Borrar esta Broadcast List?"
+
+msgid "¿Borrar esta plantilla?"
+msgstr "¿Borrar esta plantilla?"
+
+msgid "¿Confirmas el envío a la audiencia seleccionada?"
+msgstr "¿Confirmas el envío a la audiencia seleccionada?"
+
+msgid "¿Ejecutar este envío inmediatamente?"
+msgstr "¿Ejecutar este envío inmediatamente?"
+
+msgid "¿Eliminar este envío y sus logs?"
+msgstr "¿Eliminar este envío y sus logs?"
+
+msgid "¿Eliminar seleccionados?"
+msgstr "¿Eliminar seleccionados?"
+
+msgid "¿Eliminar todos los envíos"
+msgstr "¿Eliminar todos los envíos"
+
+msgid "¿Estás seguro de cancelar este envío?"
+msgstr "¿Estás seguro de cancelar este envío?"
+
+msgid "Únicos"
+msgstr "Únicos"
+
+msgid "únicos"
+msgstr "únicos"
