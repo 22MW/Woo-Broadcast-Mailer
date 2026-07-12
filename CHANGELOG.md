@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.1
+
+- Añadido botón Cancelar en el listado React de envíos programados pendientes.
+- La cancelación usa el endpoint AJAX existente y recarga el listado para permitir borrar después.
+
 ## 2.9.0
 
 - Añadido soporte multiidioma (i18n) al panel admin: español (es_ES) e inglés (en_US), con inglés como fallback para locales no soportados.

@@ -129,6 +129,26 @@ export default function ScheduledLogsPanel({ showToast }) {
     await loadData();
   };
 
+  const cancelOne = async (id) => {
+    if (!window.confirm(__('¿Cancelar este envío programado?', 'wc-pbm'))) {
+      return;
+    }
+
+    const params = new URLSearchParams();
+    params.append('action', 'pbm_cancel_scheduled_email');
+    params.append('scheduled_id', String(id));
+    params.append('nonce', scheduledNonce);
+
+    const data = await postAjax(params);
+    if (!data || !data.success) {
+      notify(data?.data?.message || __('Error al cancelar', 'wc-pbm'), 'error');
+      return;
+    }
+
+    notify(data.data?.message || __('Envío cancelado', 'wc-pbm'), 'success');
+    await loadData();
+  };
+
   const viewLogs = async (id) => {
     const params = new URLSearchParams();
     params.append('action', 'pbm_get_scheduled_logs');
@@ -189,6 +209,11 @@ export default function ScheduledLogsPanel({ showToast }) {
             <div><strong>{__('Config. Envío', 'wc-pbm')}:</strong> {item.config}</div>
             <div className="pbm-scheduled-card-actions">
               <Button variant="secondary" onClick={() => viewLogs(item.id)}>{__('Ver Logs', 'wc-pbm')}</Button>
+              {item.status === 'pending' && (
+                <Button variant="secondary" isDestructive onClick={() => cancelOne(item.id)}>
+                  {__('Cancelar', 'wc-pbm')}
+                </Button>
+              )}
               {item.can_delete && (
                 <Button variant="secondary" isDestructive onClick={() => deleteOne(item.id)}>
                   {__('Borrar', 'wc-pbm')}
