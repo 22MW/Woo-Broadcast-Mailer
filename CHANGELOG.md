@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.10.0
+
+- Añadidas acciones reutilizables en envíos programados y completados: usar como plantilla, visualizar email, copiar auditoría y ver logs.
+- Reducido el payload de Action Scheduler para envíos programados con emails grandes.
+- Reorganizado el panel de envío para mostrar configuración, estimación y acciones junto al editor.
+- Movido el botón de visualizar email actual junto a la acción de envío.
+- Ocultado el label visible del campo de fecha y hora programada.
+
 ## 2.9.1
 
 - Añadido botón Cancelar en el listado React de envíos programados pendientes.

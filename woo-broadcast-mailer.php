@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Woo Broadcast Mailer
  * Description: Sistema de envío masivo de emails: envía a compradores de productos específicos o programa envíos por rol de usuario. Compatible con HPOS y Action Scheduler.
- * Version: 2.9.1
+ * Version: 2.10.0
  * Author: 22MW · The Capricho Studio
  * Author URI: https://22mw.online
  * License: GPLv2 or later
@@ -416,11 +416,8 @@ function render_admin_page()
                     ),
                 ));
                 ?>
-                <p class="description pbm-shortcodes-row">
-                    <span><?php esc_html_e('Shortcodes disponibles: {customer_name}, {first_name}, {last_name}, {email}, {current_date}.', 'wc-pbm'); ?></span>
-                    <button type="button" id="pbm-preview-current-email" class="button button-secondary">
-                        <?php esc_html_e('Visualizar email actual', 'wc-pbm'); ?>
-                    </button>
+                <p class="description">
+                    <?php esc_html_e('Shortcodes disponibles: {customer_name}, {first_name}, {last_name}, {email}, {current_date}.', 'wc-pbm'); ?>
                 </p>
             </div>
         </form>

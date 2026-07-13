@@ -1066,10 +1066,62 @@ export default function App() {
               </div>
             </div>
           )}
-          <TextControl label={__('Asunto', 'wc-pbm')} value={subject} onChange={setSubject} />
-          <div className="pbm-react-classic-editor">
-            <label htmlFor="pbm_message">{__('Mensaje', 'wc-pbm')}</label>
-            <div ref={messageHostRef} />
+          <div className="pbm-send-main-column">
+            <TextControl label={__('Asunto', 'wc-pbm')} value={subject} onChange={setSubject} />
+            <div className="pbm-react-classic-editor">
+              <label htmlFor="pbm_message">{__('Mensaje', 'wc-pbm')}</label>
+              <div ref={messageHostRef} />
+            </div>
+          </div>
+          <div className="pbm-send-side-column">
+            <div className="pbm-react-send-grid">
+              <TextControl label={__('Tamaño de lote', 'wc-pbm')} type="number" min={10} max={100} value={batchSize} onChange={setBatchSize} />
+              <TextControl label={__('Emails por hora', 'wc-pbm')} type="number" min={10} max={1000} value={emailsPerHour} onChange={setEmailsPerHour} />
+              <div className="pbm-react-estimate">
+                <strong>{__('Resumen estimado:', 'wc-pbm')}</strong>{' '}
+                {`${deliveryEstimate.unique} ${__('únicos', 'wc-pbm')} · ${deliveryEstimate.batches} ${__('lotes', 'wc-pbm')} · ${deliveryEstimate.intervalMinutes} ${__('min entre lotes', 'wc-pbm')} · ${formatEstimatedDuration(deliveryEstimate.totalWindowMinutes)}`}
+              </div>
+              <CheckboxControl label={__('Programar envío', 'wc-pbm')} checked={scheduleEnabled} onChange={setScheduleEnabled} />
+              <TextControl
+                hideLabelFromVision
+                label={__('Fecha y hora de envío', 'wc-pbm')}
+                type="datetime-local"
+                value={scheduledDatetime}
+                onChange={setScheduledDatetime}
+                style={{ visibility: scheduleEnabled ? 'visible' : 'hidden' }}
+              />
+            </div>
+            {scheduleEnabled && previewData && !isPreviewStale && (
+              <div className="pbm-react-audience-mode">
+                <RadioControl
+                  label={__('Audiencia programada', 'wc-pbm')}
+                  selected={audienceMode}
+                  options={[
+                    { label: __('Fija: usar los destinatarios exactos de esta vista previa', 'wc-pbm'), value: 'fixed' },
+                    { label: __('Dinámica: recalcular la audiencia al ejecutar', 'wc-pbm'), value: 'dynamic' },
+                  ]}
+                  onChange={setAudienceMode}
+                />
+                {audienceMode === 'dynamic' && (
+                  <p className="description">
+                    {__('Las fuentes vivas se recalcularán en la fecha programada. Los emails quitados de la vista previa seguirán excluidos.', 'wc-pbm')}
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="pbm-react-send-actions">
+              <CheckboxControl
+                label={__('Enviar HTML sin plantilla global', 'wc-pbm')}
+                checked={plainBody}
+                onChange={setPlainBody}
+              />
+              <Button id="pbm-preview-current-email" variant="secondary">
+                {__('Visualizar email actual', 'wc-pbm')}
+              </Button>
+              <Button className="pbm-button-dark" variant="primary" onClick={sendBroadcast} disabled={sending || listItems.length === 0 || isPreviewStale}>
+                {sending ? __('Programando envíos...', 'wc-pbm') : __('Enviar Emails', 'wc-pbm')}
+              </Button>
+            </div>
           </div>
           <div className="pbm-message-template-box">
             <h3>{__('Añadir bloques', 'wc-pbm')}</h3>
@@ -1113,50 +1165,6 @@ export default function App() {
                 <Button className="pbm-button-dark" variant="primary" onClick={insertSeparatorBlock}>{__('Insertar', 'wc-pbm')}</Button>
               </div>
             )}
-          </div>
-          <div className="pbm-react-send-grid">
-            <TextControl label={__('Tamaño de lote', 'wc-pbm')} type="number" min={10} max={100} value={batchSize} onChange={setBatchSize} />
-            <TextControl label={__('Emails por hora', 'wc-pbm')} type="number" min={10} max={1000} value={emailsPerHour} onChange={setEmailsPerHour} />
-            <CheckboxControl label={__('Programar envío', 'wc-pbm')} checked={scheduleEnabled} onChange={setScheduleEnabled} />
-            <TextControl
-              label={__('Fecha y hora de envío', 'wc-pbm')}
-              type="datetime-local"
-              value={scheduledDatetime}
-              onChange={setScheduledDatetime}
-              style={{ visibility: scheduleEnabled ? 'visible' : 'hidden' }}
-            />
-          </div>
-          {scheduleEnabled && previewData && !isPreviewStale && (
-            <div className="pbm-react-audience-mode">
-              <RadioControl
-                label={__('Audiencia programada', 'wc-pbm')}
-                selected={audienceMode}
-                options={[
-                  { label: __('Fija: usar los destinatarios exactos de esta vista previa', 'wc-pbm'), value: 'fixed' },
-                  { label: __('Dinámica: recalcular la audiencia al ejecutar', 'wc-pbm'), value: 'dynamic' },
-                ]}
-                onChange={setAudienceMode}
-              />
-              {audienceMode === 'dynamic' && (
-                <p className="description">
-                  {__('Las fuentes vivas se recalcularán en la fecha programada. Los emails quitados de la vista previa seguirán excluidos.', 'wc-pbm')}
-                </p>
-              )}
-            </div>
-          )}
-          <div className="pbm-react-estimate">
-            <strong>{__('Resumen estimado:', 'wc-pbm')}</strong>{' '}
-            {`${deliveryEstimate.unique} ${__('únicos', 'wc-pbm')} · ${deliveryEstimate.batches} ${__('lotes', 'wc-pbm')} · ${deliveryEstimate.intervalMinutes} ${__('min entre lotes', 'wc-pbm')} · ${formatEstimatedDuration(deliveryEstimate.totalWindowMinutes)}`}
-          </div>
-          <div className="pbm-react-send-actions">
-            <CheckboxControl
-              label={__('Enviar HTML sin plantilla global', 'wc-pbm')}
-              checked={plainBody}
-              onChange={setPlainBody}
-            />
-            <Button className="pbm-button-dark" variant="primary" onClick={sendBroadcast} disabled={sending || listItems.length === 0 || isPreviewStale}>
-              {sending ? __('Programando envíos...', 'wc-pbm') : __('Enviar Emails', 'wc-pbm')}
-            </Button>
           </div>
           <div className="pbm-message-template-box">
             <h3>{__('Plantillas', 'wc-pbm')}</h3>

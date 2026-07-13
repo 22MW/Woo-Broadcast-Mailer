@@ -344,14 +344,50 @@
   background: var(--pbm-bg-pill-active);
   border: none;
   border-radius: 12px;
+  display: flex;
+  gap: 16px;
   margin-top: 10px;
   padding: 12px;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.pbm-admin .pbm-react-preview-box,
+.pbm-admin .pbm-message-template-box {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.pbm-admin .pbm-send-main-column {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.pbm-admin .pbm-send-side-column {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.pbm-admin .pbm-send-main-column {
+  min-width: 0;
+  width: 70%;
+}
+
+.pbm-admin .pbm-send-side-column {
+  min-width: 0;
+  width: 25%;
+  background: #d7dcfc;
+  border-radius: 22px;
+  padding: 20px;
 }
 
 .pbm-admin .pbm-react-preview-emails {
   max-height: 110px;
   overflow: auto;
   word-break: break-word;
+  background: #d7dcfc;
+  padding: 20px;
+  border-radius: 22px;
 }
 
 .pbm-admin .pbm-preview-email-chip {
@@ -363,7 +399,10 @@
   margin: 3px;
   padding: 4px 8px;
 }
-
+.pbm-admin .components-checkbox-control__input[type="checkbox"] {
+  border-radius: 222px;
+  border: none;
+}
 .pbm-admin .pbm-preview-email-chip button {
   background: var(--pbm-btn-danger);
   border: 0;
@@ -426,15 +465,19 @@
 .pbm-admin .pbm-react-send-grid {
   align-items: flex-end;
   display: flex;
-  gap: 20px;
+  gap: 12px;
+  grid-template-columns: 1fr;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 .pbm-admin .pbm-react-send-grid,
 .pbm-admin .pbm-react-estimate,
 .pbm-admin .pbm-react-send-actions {
-  margin: 2% 6%;
+  margin: 0 0 12px;
 }
 .pbm-admin .pbm-react-send-grid .components-base-control {
   margin-bottom: 0;
+  width: max-content;
 }
 
 .pbm-admin .pbm-react-send-grid .components-datetime__date {
@@ -460,14 +503,19 @@
 }
 
 .pbm-admin .pbm-react-send-actions {
-  grid-column: 1 / -1;
   margin-top: 10px;
-  text-align: right;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .pbm-admin .pbm-react-send-actions .pbm-button-dark {
   justify-content: center;
   min-width: 222px;
+  width: 100%;
 }
 
 .pbm-admin .pbm-react-send-actions .components-checkbox-control {
@@ -511,6 +559,17 @@
 }
 
 @media (max-width: 960px) {
+  .pbm-admin .pbm-react-send-config {
+    grid-template-columns: 1fr;
+  }
+
+  .pbm-admin .pbm-send-main-column,
+  .pbm-admin .pbm-send-side-column {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+
   .pbm-admin .pbm-react-send-grid {
     grid-template-columns: 1fr;
   }
@@ -959,16 +1018,7 @@
   justify-content: flex-end;
 }
 
-.pbm-admin .pbm-shortcodes-row {
-  align-items: center;
-  display: flex;
-  gap: 12px;
-  justify-content: space-between;
-  margin: 20px;
-}
-
-.pbm-admin .pbm-shortcodes-row #pbm-preview-current-email {
-  flex: 0 0 auto;
+.pbm-admin #pbm-preview-current-email {
   font-size: 13px;
 }
 
