@@ -991,3 +991,36 @@ msgstr ""
 
 msgid "únicos"
 msgstr ""
+
+msgid "Visualizar email actual"
+msgstr ""
+
+msgid "Sin asunto"
+msgstr ""
+
+msgid "Usar como plantilla"
+msgstr ""
+
+msgid "Email cargado como plantilla."
+msgstr ""
+
+msgid "Error al obtener el email"
+msgstr ""
+
+msgid "Visualizar email"
+msgstr ""
+
+msgid "Copiar auditoría"
+msgstr ""
+
+msgid "Emails de auditoría"
+msgstr ""
+
+msgid "Copiar emails"
+msgstr ""
+
+msgid "Emails copiados al portapapeles."
+msgstr ""
+
+msgid "Envío no encontrado"
+msgstr ""

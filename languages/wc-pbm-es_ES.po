@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.9\n"
 
 msgid " Broadcast Mailer"
 msgstr " Broadcast Mailer"
@@ -999,3 +999,36 @@ msgstr "Únicos"
 
 msgid "únicos"
 msgstr "únicos"
+
+msgid "Visualizar email actual"
+msgstr "Visualizar email actual"
+
+msgid "Sin asunto"
+msgstr "Sin asunto"
+
+msgid "Usar como plantilla"
+msgstr "Usar como plantilla"
+
+msgid "Email cargado como plantilla."
+msgstr "Email cargado como plantilla."
+
+msgid "Error al obtener el email"
+msgstr "Error al obtener el email"
+
+msgid "Visualizar email"
+msgstr "Visualizar email"
+
+msgid "Copiar auditoría"
+msgstr "Copiar auditoría"
+
+msgid "Emails de auditoría"
+msgstr "Emails de auditoría"
+
+msgid "Copiar emails"
+msgstr "Copiar emails"
+
+msgid "Emails copiados al portapapeles."
+msgstr "Emails copiados al portapapeles."
+
+msgid "Envío no encontrado"
+msgstr "Envío no encontrado"

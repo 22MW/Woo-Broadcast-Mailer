@@ -245,6 +245,7 @@ function init()
     add_action('wp_ajax_pbm_cancel_scheduled_email', __NAMESPACE__ . '\\ajax_cancel_scheduled_email');
     add_action('wp_ajax_pbm_run_scheduled_now', __NAMESPACE__ . '\\ajax_run_scheduled_now');
     add_action('wp_ajax_pbm_get_scheduled_logs', __NAMESPACE__ . '\\ajax_get_scheduled_logs');
+    add_action('wp_ajax_pbm_get_scheduled_email_detail', __NAMESPACE__ . '\\ajax_get_scheduled_email_detail');
     add_action('wp_ajax_pbm_list_scheduled_emails', __NAMESPACE__ . '\\ajax_list_scheduled_emails');
     add_action('wp_ajax_pbm_preview_role_recipients', __NAMESPACE__ . '\\ajax_preview_role_recipients');
     add_action('wp_ajax_pbm_delete_scheduled_email', __NAMESPACE__ . '\\ajax_delete_scheduled_email');
@@ -415,8 +416,11 @@ function render_admin_page()
                     ),
                 ));
                 ?>
-                <p class="description">
-                    <?php esc_html_e('Shortcodes disponibles: {customer_name}, {first_name}, {last_name}, {email}, {current_date}.', 'wc-pbm'); ?>
+                <p class="description pbm-shortcodes-row">
+                    <span><?php esc_html_e('Shortcodes disponibles: {customer_name}, {first_name}, {last_name}, {email}, {current_date}.', 'wc-pbm'); ?></span>
+                    <button type="button" id="pbm-preview-current-email" class="button button-secondary">
+                        <?php esc_html_e('Visualizar email actual', 'wc-pbm'); ?>
+                    </button>
                 </p>
             </div>
         </form>

@@ -202,6 +202,7 @@
 .pbm-admin .pbm-button-dark.components-button:not(.is-link):focus {
   background: var(--pbm-btn-primary);
   color: #fff;
+  box-shadow: none !important;
 }
 
 .pbm-admin #pbm-preview-btn:hover,
@@ -216,6 +217,7 @@
 .pbm-admin .components-button:not(.is-link):hover {
   background: var(--pbm-btn-primary-hover);
   color: #fff;
+  box-shadow: none !important;
 }
 
 .pbm-admin .components-button:not(.is-link)[disabled],
@@ -223,17 +225,20 @@
   background: #bfc5d7 !important;
   color: #edf0f7 !important;
   cursor: not-allowed;
+  box-shadow: none !important;
 }
 
 .pbm-admin .components-button.is-destructive:not(.is-link),
 .pbm-admin .pbm-delete-scheduled {
   background: var(--pbm-btn-danger) !important;
   color: #fff !important;
+  box-shadow: none !important;
 }
 
 .pbm-admin .components-button.is-destructive:not(.is-link):hover,
 .pbm-admin .pbm-delete-scheduled:hover {
   background: var(--pbm-btn-danger-hover) !important;
+  box-shadow: none !important;
 }
 
 .pbm-admin #pbm-preview-results,
@@ -423,7 +428,11 @@
   display: flex;
   gap: 20px;
 }
-
+.pbm-admin .pbm-react-send-grid,
+.pbm-admin .pbm-react-estimate,
+.pbm-admin .pbm-react-send-actions {
+  margin: 2% 6%;
+}
 .pbm-admin .pbm-react-send-grid .components-base-control {
   margin-bottom: 0;
 }
@@ -434,8 +443,8 @@
 }
 
 .pbm-admin .pbm-react-send-grid .components-checkbox-control {
-  align-self: end;
-  margin-bottom: 2px;
+  align-self: center;
+  margin-top: 20px;
 }
 
 .pbm-admin .pbm-react-send-grid .components-text-control__input[type="number"] {
@@ -887,8 +896,27 @@
 
 .pbm-admin .pbm-scheduled-card-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 8px;
+}
+
+.pbm-admin .pbm-scheduled-card-button.components-button {
+  border: 0;
+  font-size: 13px;
+}
+
+.pbm-admin .pbm-scheduled-reuse-button.components-button {
+  background: var(--pbm-bg-accent-soft);
+  color: var(--pbm-text-main);
+  font-size: 13px;
+  min-height: 30px;
+}
+
+.pbm-admin .pbm-scheduled-reuse-button.components-button:hover,
+.pbm-admin .pbm-scheduled-reuse-button.components-button:focus {
+  background: var(--pbm-btn-primary);
+  color: #fff;
 }
 
 .pbm-admin .pbm-react-pagination {
@@ -917,6 +945,31 @@
   overflow: auto;
   padding: 18px;
   width: calc(100% - 32px);
+}
+
+.pbm-admin .pbm-audit-emails-textarea {
+  box-sizing: border-box;
+  min-height: 140px;
+  width: 100%;
+}
+
+.pbm-admin .pbm-audit-emails-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.pbm-admin .pbm-shortcodes-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+.pbm-admin .pbm-shortcodes-row #pbm-preview-current-email {
+  flex: 0 0 auto;
+  font-size: 13px;
 }
 
 @media (max-width: 1200px) {

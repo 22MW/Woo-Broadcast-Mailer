@@ -1802,6 +1802,63 @@ function ajax_list_scheduled_emails()
 }
 
 /**
+ * AJAX: detalle de asunto y cuerpo para reutilizar un envío.
+ *
+ * @return void
+ */
+function ajax_get_scheduled_email_detail()
+{
+    check_ajax_referer('pbm_scheduled_action', 'nonce');
+
+    if (! current_user_can('manage_woocommerce')) {
+        wp_send_json_error(array('message' => __('Permisos insuficientes', 'wc-pbm')));
+    }
+
+    $scheduled_id = absint($_POST['scheduled_id'] ?? 0);
+    if ($scheduled_id < 1) {
+        wp_send_json_error(array('message' => __('ID inválido', 'wc-pbm')));
+    }
+
+    global $wpdb;
+    $table = $wpdb->prefix . 'pbm_scheduled_emails';
+    $row = $wpdb->get_row($wpdb->prepare(
+        "SELECT id, subject, message FROM {$table} WHERE id = %d",
+        $scheduled_id
+    ));
+
+    if (! $row) {
+        wp_send_json_error(array('message' => __('Envío no encontrado', 'wc-pbm')));
+    }
+
+    $emails = array();
+    $recipients = get_option('pbm_scheduled_recipients_' . $scheduled_id, array());
+    if (is_array($recipients) && ! empty($recipients)) {
+        foreach ($recipients as $recipient) {
+            $email = sanitize_email($recipient['email'] ?? '');
+            if (is_email($email)) {
+                $emails[$email] = $email;
+            }
+        }
+    }
+
+    if (empty($emails)) {
+        foreach (get_delivery_events($scheduled_id) as $event) {
+            $email = sanitize_email($event['email'] ?? '');
+            if (is_email($email)) {
+                $emails[$email] = $email;
+            }
+        }
+    }
+
+    wp_send_json_success(array(
+        'id'      => (int) $row->id,
+        'subject' => (string) $row->subject,
+        'message' => (string) $row->message,
+        'emails'  => array_values($emails),
+    ));
+}
+
+/**
  * AJAX: Borrado masivo por IDs seleccionados.
  *
  * @return void

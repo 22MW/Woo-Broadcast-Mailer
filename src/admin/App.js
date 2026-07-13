@@ -230,6 +230,7 @@ export default function App() {
   const [highlightBlock, setHighlightBlock] = useState({ background: '#f8fafc', border: '#d1d5db', padding: '20' });
   const [separatorBlock, setSeparatorBlock] = useState({ color: '#d1d5db', height: '1', margin: '24' });
   const [activeQuickBlock, setActiveQuickBlock] = useState('');
+  const [currentEmailPreview, setCurrentEmailPreview] = useState(null);
 
   const showToast = useCallback((text, type = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -243,6 +244,29 @@ export default function App() {
       setToasts((current) => current.filter((toast) => toast.id !== id));
     }, 3200);
   }, []);
+
+  const useScheduledAsTemplate = useCallback((detail) => {
+    setSubject(detail?.subject || '');
+    setClassicEditorMessage(detail?.message || '');
+    showToast(__('Email cargado como plantilla.', 'wc-pbm'), 'success');
+  }, [showToast]);
+
+  useEffect(() => {
+    const button = document.getElementById('pbm-preview-current-email');
+    if (!button) {
+      return undefined;
+    }
+
+    const handleClick = () => {
+      setCurrentEmailPreview({
+        subject,
+        message: getClassicEditorMessage(),
+      });
+    };
+
+    button.addEventListener('click', handleClick);
+    return () => button.removeEventListener('click', handleClick);
+  }, [subject]);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [topItemsBySource, setTopItemsBySource] = useState({ product: [], role: [], mailmint: [], mailpoet: [], acymailing: [], fluentcrm_list: [], fluentcrm_tag: [], broadcast_list: [] });
@@ -1090,25 +1114,6 @@ export default function App() {
               </div>
             )}
           </div>
-          <div className="pbm-message-template-box">
-            <h3>{__('Plantillas', 'wc-pbm')}</h3>
-            <div className="pbm-broadcast-list-save">
-              <TextControl hideLabelFromVision label={__('Nombre de plantilla', 'wc-pbm')} value={newMessageTemplateName} onChange={setNewMessageTemplateName} placeholder={__('Nombre de plantilla', 'wc-pbm')} />
-              <Button className="pbm-button-dark" variant="secondary" onClick={saveCurrentMessageTemplate}>{__('Guardar asunto y body', 'wc-pbm')}</Button>
-            </div>
-            {messageTemplates.length > 0 && (
-              <div className="pbm-message-template-list">
-                {messageTemplates.map((template) => (
-                  <div className="pbm-message-template-item" key={template.id}>
-                    <strong>{template.name}</strong>
-                    {template.subject && <small>{template.subject}</small>}
-                    <Button variant="secondary" onClick={() => loadMessageTemplate(template)}>{__('Cargar', 'wc-pbm')}</Button>
-                    <Button variant="link" isDestructive onClick={() => deleteMessageTemplate(template)}>{__('Borrar', 'wc-pbm')}</Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
           <div className="pbm-react-send-grid">
             <TextControl label={__('Tamaño de lote', 'wc-pbm')} type="number" min={10} max={100} value={batchSize} onChange={setBatchSize} />
             <TextControl label={__('Emails por hora', 'wc-pbm')} type="number" min={10} max={1000} value={emailsPerHour} onChange={setEmailsPerHour} />
@@ -1153,10 +1158,38 @@ export default function App() {
               {sending ? __('Programando envíos...', 'wc-pbm') : __('Enviar Emails', 'wc-pbm')}
             </Button>
           </div>
+          <div className="pbm-message-template-box">
+            <h3>{__('Plantillas', 'wc-pbm')}</h3>
+            <div className="pbm-broadcast-list-save">
+              <TextControl hideLabelFromVision label={__('Nombre de plantilla', 'wc-pbm')} value={newMessageTemplateName} onChange={setNewMessageTemplateName} placeholder={__('Nombre de plantilla', 'wc-pbm')} />
+              <Button className="pbm-button-dark" variant="secondary" onClick={saveCurrentMessageTemplate}>{__('Guardar asunto y body', 'wc-pbm')}</Button>
+            </div>
+            {messageTemplates.length > 0 && (
+              <div className="pbm-message-template-list">
+                {messageTemplates.map((template) => (
+                  <div className="pbm-message-template-item" key={template.id}>
+                    <strong>{template.name}</strong>
+                    {template.subject && <small>{template.subject}</small>}
+                    <Button variant="secondary" onClick={() => loadMessageTemplate(template)}>{__('Cargar', 'wc-pbm')}</Button>
+                    <Button variant="link" isDestructive onClick={() => deleteMessageTemplate(template)}>{__('Borrar', 'wc-pbm')}</Button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
 
         </div>
-        <ScheduledLogsPanel showToast={showToast} />
+        <ScheduledLogsPanel showToast={showToast} onUseTemplate={useScheduledAsTemplate} />
         <ToastViewport toasts={toasts} />
+        {currentEmailPreview && (
+          <div className="pbm-react-logs-modal" onClick={() => setCurrentEmailPreview(null)}>
+            <div className="pbm-react-logs-box" onClick={(e) => e.stopPropagation()}>
+              <h4>{currentEmailPreview.subject || __('Sin asunto', 'wc-pbm')}</h4>
+              <div dangerouslySetInnerHTML={{ __html: currentEmailPreview.message || '' }} />
+              <p><Button variant="secondary" onClick={() => setCurrentEmailPreview(null)}>{__('Cerrar', 'wc-pbm')}</Button></p>
+            </div>
+          </div>
+        )}
         {broadcastListSettingsNode ? createPortal(renderBroadcastListSettings(), broadcastListSettingsNode) : null}
       </CardBody>
     </Card>

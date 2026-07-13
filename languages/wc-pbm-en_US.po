@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Poedit 3.9\n"
 
 msgid " Broadcast Mailer"
 msgstr " Broadcast Mailer"
@@ -239,7 +239,7 @@ msgid "Completado"
 msgstr "Completed"
 
 msgid "Config. Envío"
-msgstr "Sending Config."
+msgstr "Sending Config"
 
 msgid "Datos no válidos."
 msgstr "Invalid data."
@@ -999,3 +999,36 @@ msgstr "Unique"
 
 msgid "únicos"
 msgstr "unique"
+
+msgid "Visualizar email actual"
+msgstr "Preview current email"
+
+msgid "Sin asunto"
+msgstr "No subject"
+
+msgid "Usar como plantilla"
+msgstr "Use as template"
+
+msgid "Email cargado como plantilla."
+msgstr "Email loaded as template."
+
+msgid "Error al obtener el email"
+msgstr "Error getting the email"
+
+msgid "Visualizar email"
+msgstr "Preview email"
+
+msgid "Copiar auditoría"
+msgstr "Copy audit"
+
+msgid "Emails de auditoría"
+msgstr "Audit emails"
+
+msgid "Copiar emails"
+msgstr "Copy emails"
+
+msgid "Emails copiados al portapapeles."
+msgstr "Emails copied to clipboard."
+
+msgid "Envío no encontrado"
+msgstr "Delivery not found"

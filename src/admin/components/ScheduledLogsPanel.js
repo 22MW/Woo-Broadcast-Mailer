@@ -18,7 +18,7 @@ async function postAjax(params) {
   return response.json();
 }
 
-export default function ScheduledLogsPanel({ showToast }) {
+export default function ScheduledLogsPanel({ showToast, onUseTemplate }) {
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -27,6 +27,8 @@ export default function ScheduledLogsPanel({ showToast }) {
   const [selectedIds, setSelectedIds] = useState([]);
   const [logsHtml, setLogsHtml] = useState('');
   const [showLogs, setShowLogs] = useState(false);
+  const [emailPreview, setEmailPreview] = useState(null);
+  const [auditEmails, setAuditEmails] = useState(null);
 
   const scheduledNonce = window.pbmAdminApp?.scheduledNonce || '';
 
@@ -165,6 +167,55 @@ export default function ScheduledLogsPanel({ showToast }) {
     setShowLogs(true);
   };
 
+  const getEmailDetail = async (id) => {
+    const params = new URLSearchParams();
+    params.append('action', 'pbm_get_scheduled_email_detail');
+    params.append('scheduled_id', String(id));
+    params.append('nonce', scheduledNonce);
+
+    const data = await postAjax(params);
+    if (!data || !data.success) {
+      notify(data?.data?.message || __('Error al obtener el email', 'wc-pbm'), 'error');
+      return null;
+    }
+
+    return data.data || null;
+  };
+
+  const useAsTemplate = async (id) => {
+    const detail = await getEmailDetail(id);
+    if (detail && typeof onUseTemplate === 'function') {
+      onUseTemplate(detail);
+    }
+  };
+
+  const viewEmail = async (id) => {
+    const detail = await getEmailDetail(id);
+    if (detail) {
+      setEmailPreview(detail);
+    }
+  };
+
+  const viewAuditEmails = async (id) => {
+    const detail = await getEmailDetail(id);
+    if (detail) {
+      setAuditEmails({
+        id: detail.id,
+        emails: Array.isArray(detail.emails) ? detail.emails : [],
+      });
+    }
+  };
+
+  const copyAuditEmails = async () => {
+    const text = (auditEmails?.emails || []).join(', ');
+    if (!text) {
+      return;
+    }
+
+    await window.navigator.clipboard.writeText(text);
+    notify(__('Emails copiados al portapapeles.', 'wc-pbm'), 'success');
+  };
+
   return (
     <div className="pbm-react-scheduled">
       <div className="pbm-react-scheduled-header">
@@ -208,14 +259,17 @@ export default function ScheduledLogsPanel({ showToast }) {
             <div><strong>{__('Asunto', 'wc-pbm')}:</strong> {item.subject}</div>
             <div><strong>{__('Config. Envío', 'wc-pbm')}:</strong> {item.config}</div>
             <div className="pbm-scheduled-card-actions">
-              <Button variant="secondary" onClick={() => viewLogs(item.id)}>{__('Ver Logs', 'wc-pbm')}</Button>
+              <Button className="pbm-scheduled-reuse-button" variant="secondary" onClick={() => useAsTemplate(item.id)}>{__('Usar como plantilla', 'wc-pbm')}</Button>
+              <Button className="pbm-scheduled-reuse-button" variant="secondary" onClick={() => viewEmail(item.id)}>{__('Visualizar email', 'wc-pbm')}</Button>
+              <Button className="pbm-scheduled-reuse-button" variant="secondary" onClick={() => viewAuditEmails(item.id)}>{__('Copiar auditoría', 'wc-pbm')}</Button>
+              <Button className="pbm-scheduled-reuse-button" variant="secondary" onClick={() => viewLogs(item.id)}>{__('Ver Logs', 'wc-pbm')}</Button>
               {item.status === 'pending' && (
-                <Button variant="secondary" isDestructive onClick={() => cancelOne(item.id)}>
+                <Button className="pbm-scheduled-card-button" variant="secondary" isDestructive onClick={() => cancelOne(item.id)}>
                   {__('Cancelar', 'wc-pbm')}
                 </Button>
               )}
               {item.can_delete && (
-                <Button variant="secondary" isDestructive onClick={() => deleteOne(item.id)}>
+                <Button className="pbm-scheduled-card-button" variant="secondary" isDestructive onClick={() => deleteOne(item.id)}>
                   {__('Borrar', 'wc-pbm')}
                 </Button>
               )}
@@ -240,6 +294,27 @@ export default function ScheduledLogsPanel({ showToast }) {
             <h4>{__('Logs de envío', 'wc-pbm')}</h4>
             <div dangerouslySetInnerHTML={{ __html: logsHtml }} />
             <p><Button variant="secondary" onClick={() => setShowLogs(false)}>{__('Cerrar', 'wc-pbm')}</Button></p>
+          </div>
+        </div>
+      )}
+      {emailPreview && (
+        <div className="pbm-react-logs-modal" onClick={() => setEmailPreview(null)}>
+          <div className="pbm-react-logs-box" onClick={(e) => e.stopPropagation()}>
+            <h4>{emailPreview.subject}</h4>
+            <div dangerouslySetInnerHTML={{ __html: emailPreview.message || '' }} />
+            <p><Button variant="secondary" onClick={() => setEmailPreview(null)}>{__('Cerrar', 'wc-pbm')}</Button></p>
+          </div>
+        </div>
+      )}
+      {auditEmails && (
+        <div className="pbm-react-logs-modal" onClick={() => setAuditEmails(null)}>
+          <div className="pbm-react-logs-box" onClick={(e) => e.stopPropagation()}>
+            <h4>{__('Emails de auditoría', 'wc-pbm')} #{auditEmails.id}</h4>
+            <textarea className="pbm-audit-emails-textarea" readOnly value={(auditEmails.emails || []).join(', ')} />
+            <p className="pbm-audit-emails-actions">
+              <Button variant="primary" onClick={copyAuditEmails}>{__('Copiar emails', 'wc-pbm')}</Button>
+              <Button variant="secondary" onClick={() => setAuditEmails(null)}>{__('Cerrar', 'wc-pbm')}</Button>
+            </p>
           </div>
         </div>
       )}
