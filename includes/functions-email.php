@@ -58,6 +58,48 @@ function process_email_batch($batch, $subject, $message, $scheduled_id = 0, $pla
 }
 
 /**
+ * Procesa un lote programado leyendo mensaje y destinatarios desde almacenamiento interno.
+ *
+ * @param int $scheduled_id ID del envío.
+ * @param int $offset       Posición inicial del lote.
+ * @param int $limit        Tamaño del lote.
+ * @return void
+ */
+function process_scheduled_email_batch($scheduled_id, $offset, $limit)
+{
+    $scheduled_id = absint($scheduled_id);
+    $offset = absint($offset);
+    $limit = max(1, absint($limit));
+
+    if ($scheduled_id < 1) {
+        return;
+    }
+
+    global $wpdb;
+    $table = $wpdb->prefix . 'pbm_scheduled_emails';
+    $scheduled = $wpdb->get_row($wpdb->prepare(
+        "SELECT subject, message FROM {$table} WHERE id = %d",
+        $scheduled_id
+    ));
+
+    if (! $scheduled) {
+        return;
+    }
+
+    $recipients = get_scheduled_recipients_snapshot($scheduled_id);
+    if (empty($recipients)) {
+        update_scheduled_email_status($scheduled_id, 'failed');
+        return;
+    }
+
+    $delivery_meta = get_delivery_meta($scheduled_id);
+    $plain_body = ! empty($delivery_meta['plain_body']);
+    $batch = array_slice(array_values($recipients), $offset, $limit);
+
+    process_email_batch($batch, (string) $scheduled->subject, (string) $scheduled->message, $scheduled_id, $plain_body);
+}
+
+/**
  * Envía un único email a un destinatario
  *
  * @param array  $recipient Array con 'email' y 'name'.
@@ -267,20 +309,24 @@ function schedule_email_batches($recipients, $subject, $message, $batch_size, $e
         return 0;
     }
 
-    $batches = array_chunk($recipients, $batch_size);
+    $recipients_count = is_array($recipients) ? count($recipients) : 0;
     $scheduled_count = 0;
     $interval_seconds = ceil(($batch_size / $emails_per_hour) * 3600);
 
-    foreach ($batches as $batch) {
+    for ($offset = 0; $offset < $recipients_count; $offset += $batch_size) {
         $run_at = time() + ($scheduled_count * $interval_seconds);
 
-        // Reutilizar el hook existente pbm_process_email_batch
-        as_schedule_single_action(
+        $action_id = as_schedule_single_action(
             $run_at,
-            'pbm_process_email_batch',
-            array($batch, $subject, $message, $scheduled_id, $plain_body),
+            'pbm_process_scheduled_email_batch',
+            array($scheduled_id, $offset, $batch_size),
             'product-broadcast-mailer'
         );
+
+        if (! $action_id) {
+            continue;
+        }
+
         $scheduled_count++;
     }
 

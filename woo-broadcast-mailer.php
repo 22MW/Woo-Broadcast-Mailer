@@ -238,6 +238,7 @@ function init()
     add_action('wp_ajax_pbm_save_message_template', __NAMESPACE__ . '\\ajax_save_message_template');
     add_action('wp_ajax_pbm_delete_message_template', __NAMESPACE__ . '\\ajax_delete_message_template');
     add_action('pbm_process_email_batch', __NAMESPACE__ . '\\process_email_batch', 10, 5);
+    add_action('pbm_process_scheduled_email_batch', __NAMESPACE__ . '\\process_scheduled_email_batch', 10, 3);
 
     // Registrar hooks AJAX para envíos programados
     add_action('wp_ajax_pbm_create_scheduled_email', __NAMESPACE__ . '\\ajax_create_scheduled_email');
