@@ -3,63 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Woo Broadcast Mailer — Release 2.6.0</title>
+  <title>Woo Broadcast Mailer — Release 2.8.0</title>
   <style>
-    :root { --bg:#0f1117; --card:#171b24; --soft:#1f2530; --text:#f4f6fb; --muted:#aab3c5; --green:#38d996; --yellow:#ffd166; --red:#ff6b6b; --blue:#7aa2ff; --border:rgba(255,255,255,.1); }
+    :root { 
+      --bg:#0f1117; 
+      --card:#171b24; 
+      --soft:#1f2530; 
+      --text:#f4f6fb; 
+      --muted:#aab3c5; 
+      --green:#38d996; 
+      --yellow:#ffd166; 
+      --red:#ff6b6b; 
+      --blue:#7aa2ff; 
+      --border:rgba(255,255,255,.1); 
+    }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at top left,#20283a,var(--bg) 45%); color:var(--text); line-height:1.5; }
-    main { max-width:1180px; margin:0 auto; padding:32px 20px 48px; }
-    h1 { margin:0 0 8px; font-size:34px; letter-spacing:-.04em; }
-    h2 { margin:0 0 14px; font-size:20px; }
-    p { margin:0 0 10px; }
-    ul { margin:0; padding-left:20px; }
-    li { margin:5px 0; }
-    code { color:#dbe6ff; }
-    .muted { color:var(--muted); }
-    .grid { display:grid; gap:16px; margin-top:16px; }
-    .cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .card { background:linear-gradient(180deg,var(--card),var(--soft)); border:1px solid var(--border); border-radius:20px; padding:18px; box-shadow:0 18px 60px rgba(0,0,0,.25); }
-    .ok { border-left:4px solid var(--green); }
-    .risk { border-left:4px solid var(--yellow); }
-    .warn { border-left:4px solid var(--red); }
-    .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.08); color:var(--text); font-size:13px; margin:4px 6px 4px 0; }
-    .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
-    .green { background:var(--green); } .yellow { background:var(--yellow); } .red { background:var(--red); } .blue { background:var(--blue); }
-    .checklist { list-style:none; padding:0; }
-    .checklist li { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--border); }
-    .checklist li:last-child { border-bottom:0; }
-    .box { width:18px; height:18px; border-radius:5px; border:1px solid var(--muted); flex:0 0 18px; margin-top:2px; }
-    .box.done { background:var(--green); border-color:var(--green); }
-    .box.pending { background:transparent; }
-    footer { margin-top:24px; color:var(--muted); font-size:13px; }
-    @media (max-width:900px) { .cols-2 { grid-template-columns:1fr; } h1 { font-size:28px; } }
+    body { 
+      margin:0; 
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; 
+      background:linear-gradient(135deg,#1a0f2e,#0f1117); 
+      color:var(--text); 
+      line-height:1.5; 
+    }
+    main { 
+      max-width:1180px; 
+      margin:0 auto; 
+      padding:32px 20px 48px; 
+    }
+    h1 { 
+      margin:0 0 8px; 
+      font-size:34px; 
+      letter-spacing:-.04em; 
+    }
+    h2 { 
+      margin:0 0 14px; 
+      font-size:20px; 
+    }
+    p { 
+      margin:0 0 10px; 
+    }
+    ul { 
+      margin:0; 
+      padding-left:20px; 
+    }
+    li { 
+      margin:5px 0; 
+    }
+    code { 
+      color:#dbe6ff; 
+    }
+    .muted { 
+      color:var(--muted); 
+    }
+    .grid { 
+      display:grid; 
+      gap:16px; 
+      margin-top:16px; 
+    }
+    .cols-2 { 
+      grid-template-columns:repeat(2,minmax(0,1fr)); 
+    }
+    .card { 
+      background:linear-gradient(180deg,var(--card),var(--soft)); 
+      border:1px solid var(--border); 
+      border-radius:20px; 
+      padding:18px; 
+      box-shadow:0 18px 60px rgba(0,0,0,.25); 
+    }
+    .badge { 
+      display:inline-flex; 
+      align-items:center; 
+      gap:8px; 
+      padding:6px 10px; 
+      border-radius:999px; 
+      background:rgba(255,255,255,.08); 
+      color:var(--text); 
+      font-size:13px; 
+      margin:4px 6px 4px 0; 
+    }
+    .badge-green { background:rgba(56,217,150,.15); color:var(--green); }
+    .badge-yellow { background:rgba(255,209,102,.15); color:var(--yellow); }
+    .badge-red { background:rgba(255,107,107,.15); color:var(--red); }
+    .badge-blue { background:rgba(122,162,255,.15); color:var(--blue); }
+    .dot { 
+      width:8px; 
+      height:8px; 
+      border-radius:50%; 
+      display:inline-block; 
+    }
+    .green { background:var(--green); } 
+    .yellow { background:var(--yellow); } 
+    .red { background:var(--red); } 
+    .blue { background:var(--blue); }
+    .checklist { 
+      list-style:none; 
+      padding:0; 
+    }
+    .checklist li { 
+      display:flex; 
+      gap:10px; 
+      align-items:flex-start; 
+      padding:9px 0; 
+      border-bottom:1px solid var(--border); 
+    }
+    .checklist li:last-child { 
+      border-bottom:0; 
+    }
+    .box { 
+      width:18px; 
+      height:18px; 
+      border-radius:5px; 
+      border:2px solid var(--muted); 
+      flex:0 0 18px; 
+      margin-top:2px; 
+    }
+    .box.done { 
+      background:var(--green); 
+      border-color:var(--green); 
+    }
+    .box.pending { 
+      background:transparent; 
+      border-color:var(--muted); 
+    }
+    .code-badge {
+      display:inline-block;
+      padding:2px 8px;
+      background:rgba(122,162,255,.2);
+      color:var(--blue);
+      border-radius:4px;
+      font-family:monospace;
+      font-size:12px;
+      margin:0 4px;
+    }
+    footer { 
+      margin-top:24px; 
+      color:var(--muted); 
+      font-size:13px; 
+    }
+    @media (max-width:900px) { 
+      .cols-2 { grid-template-columns:1fr; } 
+      h1 { font-size:28px; } 
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Woo Broadcast Mailer — Release 2.6.0</h1>
-      <p class="muted">Vista interna post-release — 2026-07-02</p>
-      <span class="badge"><span class="dot green"></span> Release 2.6.0 publicada</span>
-      <span class="badge"><span class="dot green"></span> QA visual usuario confirmado</span>
-      <span class="badge"><span class="dot blue"></span> MailPoet API mínima implementada</span>
-      <span class="badge"><span class="dot green"></span> Release 2.5.0 publicada</span>
-      <span class="badge"><span class="dot yellow"></span> ZIP GitHub pendiente de comprobar</span>
+      <h1>Woo Broadcast Mailer — Release 2.8.0</h1>
+      <p class="muted">Newsletter Integration — 2026-07-07</p>
+      <span class="badge badge-green"><span class="dot green"></span> Release 2.8.0 completada</span>
+      <span class="badge badge-green"><span class="dot green"></span> QA manual ejecutada (8/8)</span>
+      <span class="badge badge-blue"><span class="dot blue"></span> Newsletter integrado</span>
+      <span class="badge badge-green"><span class="dot green"></span> Landing actualizado</span>
+      <span class="badge badge-green"><span class="dot green"></span> ZIP limpio (111KB)</span>
     </header>
 
     <section class="grid cols-2">
-      <div class="card ok">
+      <div class="card">
         <h2>Estado actual</h2>
-        <p>La integración MailPoet mínima está implementada para listas con suscriptores <code>subscribed</code>, usando API pública y sin SQL directo.</p>
-        <p>La release previa <code>2.5.0</code> consolidó audiencia programada fija/dinámica y logs informativos.</p>
+        <p>Release 2.8.0 completada con integración Newsletter como fuente de audiencia.</p>
+        <p>QA manual ejecutada: 8 validaciones con Newsletter activo. Commit <code>c0617f1</code>, Tag <code>v2.8.0</code>, push OK.</p>
+        <p>Landing reescrito con tono humano, sin jargon técnico, ejemplos reales.</p>
       </div>
-      <div class="card risk">
-        <h2>Pendiente real</h2>
-        <ul>
-          <li>Confirmar GitHub Release/ZIP en GitHub Actions tras el tag <code>v2.6.0</code>.</li>
-          <li>Prueba del updater en staging.</li>
-          <li>QA funcional de MailPoet con listas reales y MailPoet desactivado.</li>
-        </ul>
+      <div class="card">
+        <h2>Versión y Distribución</h2>
+        <p>Versión: <code>2.8.0</code></p>
+        <p>ZIP: <code>woo-broadcast-mailer-2.8.0.zip</code> (111KB)</p>
+        <p>Excluye: .git, _dev, node_modules, .env, .vscode, package.json, tests</p>
       </div>
     </section>
 
@@ -67,44 +177,98 @@
       <div class="card">
         <h2>Hecho en este ciclo</h2>
         <ul class="checklist">
-          <li><span class="box done"></span><span>Helper React local para toasts success/error/warning.</span></li>
-          <li><span class="box done"></span><span>Alertas bloqueantes de preview, envío y logs sustituidas por toasts.</span></li>
-          <li><span class="box done"></span><span>CSS propio <code>.pbm-admin-toast</code> con estilo tipo AuthGate.</span></li>
-          <li><span class="box done"></span><span>Accesibilidad básica con <code>aria-live</code>, <code>aria-atomic</code> y <code>role="alert"</code>.</span></li>
-          <li><span class="box done"></span><span>Build React generado.</span></li>
-          <li><span class="box done"></span><span>Fuente <code>mailpoet</code> añadida con listas, conteo y destinatarios solo <code>subscribed</code>.</span></li>
+          <li><span class="box done"></span><span>Plan funcional: MVP, alcance, casos límite.</span></li>
+          <li><span class="box done"></span><span>Arquitectura técnica: 5 funciones, 8 puntos AJAX, 3 scheduled, 2 JS.</span></li>
+          <li><span class="box done"></span><span>Implementación: PHP, JS, build webpack OK.</span></li>
+          <li><span class="box done"></span><span>QA manual: 8 validaciones Newsletter.</span></li>
+          <li><span class="box done"></span><span>Release: commit, push, tag, ZIP.</span></li>
+          <li><span class="box done"></span><span>Landing: tono humano, 5 integraciones destacadas.</span></li>
         </ul>
       </div>
       <div class="card">
-        <h2>QA / validación</h2>
+        <h2>QA / Validación</h2>
         <ul class="checklist">
-          <li><span class="box done"></span><span>UI5 confirmado por usuario como “QA ok”.</span></li>
-          <li><span class="box done"></span><span>AD4 confirmado por usuario en ciclo 2.5.0.</span></li>
-          <li><span class="box done"></span><span>LOG2 confirmado por usuario en ciclo 2.5.0.</span></li>
-          <li><span class="box done"></span><span>LOG3 confirmado por usuario en ciclo 2.5.0.</span></li>
-          <li><span class="box pending"></span><span>MP2 pendiente: selector, conteo, preview, envío y dinámica programada con MailPoet real.</span></li>
-          <li><span class="box pending"></span><span>Updater pendiente de probar en staging.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL1</span> Newsletter inactivo no aparece en selector.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL2</span> Selector muestra listas reales de Newsletter.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL3</span> Conteo suscriptores confirmados correcto.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL4</span> Preview muestra emails reales.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL5</span> Combinación Newsletter + Producto deduplica OK.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL6</span> Envío masivo a suscriptores confirmados.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL7</span> Newsletter en logs de envío.</span></li>
+          <li><span class="box done"></span><span><span class="code-badge">NL8</span> Network: newsletter_list_id viaja en POST.</span></li>
         </ul>
       </div>
     </section>
 
     <section class="grid cols-2">
-      <div class="card warn">
-        <h2>No prometer todavía</h2>
+      <div class="card">
+        <h2>Integraciones soportadas</h2>
         <ul>
-          <li>Deploy a producción sin staging/backup/rollback.</li>
-          <li>Entregabilidad garantizada sin SMTP/configuración real.</li>
-          <li>Entregas reales, rebotes, aperturas o clics sin integración/tracking específico.</li>
-          <li>Uso en producción sin revisar retención/privacidad de logs con emails.</li>
+          <li><code>mailpoet</code> — Listas públicas/privadas</li>
+          <li><code>newsletter</code> — NUEVO en 2.8.0</li>
+          <li><code>acymailing</code> — Listas activas</li>
+          <li><code>fluentcrm_list</code> — Listas</li>
+          <li><code>fluentcrm_tag</code> — Tags</li>
+          <li><code>mailmint</code> — Listas SQL</li>
+          <li><code>broadcast_list</code> — Propias de WBM</li>
         </ul>
       </div>
-      <div class="card ok">
-        <h2>Siguiente paso</h2>
-        <p>Ejecutar QA controlado de MailPoet y después confirmar GitHub Release/ZIP de <code>v2.6.0</code>.</p>
+      <div class="card">
+        <h2>Archivos modificados</h2>
+        <ul>
+          <li>includes/functions-products.php — 5 funciones Newsletter</li>
+          <li>includes/ajax-handlers.php — 8 puntos AJAX</li>
+          <li>includes/functions-scheduled.php — 3 puntos</li>
+          <li>src/admin/components/DependentSelector.js</li>
+          <li>src/admin/App.js — 3 bloques</li>
+          <li>build/index.js, build/index.asset.php</li>
+          <li>CHANGELOG.md — entrada 2.8.0</li>
+        </ul>
       </div>
     </section>
 
-    <footer>Vista local interna. No incluir en ZIP, release ni deploy público.</footer>
+    <section class="grid cols-2">
+      <div class="card">
+        <h2>Seguridad y validación técnica</h2>
+        <ul class="checklist">
+          <li><span class="box done"></span><span>php -l OK en 3 archivos PHP.</span></li>
+          <li><span class="box done"></span><span>npm run build OK (webpack sin errores).</span></li>
+          <li><span class="box done"></span><span>git diff --check OK.</span></li>
+          <li><span class="box done"></span><span>SQL con $wpdb->prepare().</span></li>
+          <li><span class="box done"></span><span>Nonce validado en AJAX.</span></li>
+          <li><span class="box done"></span><span>Capability check: manage_woocommerce.</span></li>
+          <li><span class="box done"></span><span>list_id validado (1-40).</span></li>
+          <li><span class="box done"></span><span>Solo estado 'C' (confirmado).</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>No prometer todavía</h2>
+        <ul>
+          <li>Envíos programados dinámicos con Newsletter (Action Scheduler ciclo completo).</li>
+          <li>Multi-idioma avanzado de listas Newsletter.</li>
+          <li>Tags/categorías de Newsletter.</li>
+          <li>Caché de listas Newsletter.</li>
+          <li>Deploy a producción sin staging/backup.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="grid cols-2">
+      <div class="card">
+        <h2>Siguiente paso</h2>
+        <p>Deploy a staging/producción (usuario decide).</p>
+        <p>Publicar en WordPress.org si corresponde.</p>
+        <p>Comunicar a usuarios (email, changelog).</p>
+      </div>
+      <div class="card">
+        <h2>Commit & Release</h2>
+        <p>Commit: <code>c0617f1</code> — feat(wcbm): add Newsletter as audience source (v2.8.0)</p>
+        <p>Tag: <code>v2.8.0</code> — Release 2.8.0: Newsletter integration</p>
+        <p>Push: devWooBM a origin OK</p>
+      </div>
+    </section>
+
+    <footer>Vista local interna post-release. No incluir en ZIP, release ni deploy público.</footer>
   </main>
 </body>
 </html>
